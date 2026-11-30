@@ -410,9 +410,9 @@ Mit freundlichen Grüßen
  "path": "/impressum/", "nav": "", "crumb": "Impressum", "noindex": True,
  "title": "Impressum | Kostenlupe", "h1": "Impressum", "desc": "Impressum von Kostenlupe.",
  "body": """<p><b>Angaben gemäß § 5 DDG</b></p>
-<p>[VORNAME NACHNAME]<br>[STRASSE NR.]<br>[PLZ ORT]</p>
-<p><b>Kontakt</b><br>E-Mail: [E-MAIL-ADRESSE]</p>
-<p><b>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</b><br>[VORNAME NACHNAME, Anschrift wie oben]</p>
+<p>Ali Abuker<br>Werkstraße 12<br>64807 Dieburg</p>
+<p><b>Kontakt</b><br>E-Mail: <a href="mailto:abuker.osman97@gmail.com">abuker.osman97@gmail.com</a></p>
+<p><b>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</b><br>Ali Abuker, Anschrift wie oben</p>
 <p><b>Haftungshinweis</b><br>Die Inhalte dieser Website und die Ergebnisse des Nebenkosten-Checks sind allgemeine Informationen und keine Rechtsberatung. Trotz sorgfältiger Prüfung übernehmen wir keine Gewähr für Vollständigkeit und Aktualität. Für Inhalte externer Links sind ausschließlich deren Betreiber verantwortlich.</p>""",
 },
 {
@@ -421,7 +421,7 @@ Mit freundlichen Grüßen
  "body": """<h2>Kurzfassung</h2>
 <p>Der Nebenkosten-Check läuft vollständig in Ihrem Browser. Die eingegebenen Zahlen, Namen und Adressen werden <b>nicht an uns oder Dritte übertragen</b>. Damit Ihre Eingaben beim Neuladen nicht verloren gehen, speichert Ihr Browser sie lokal (localStorage). Mit „Alles zurücksetzen“ löschen Sie diese Daten. Wir setzen keine Cookies, keine Analyse- und keine Werbe-Tools ein und laden keine externen Schriftarten.</p>
 <h2>Verantwortlicher</h2>
-<p>[VORNAME NACHNAME, ANSCHRIFT, E-MAIL] (siehe <a href="/impressum/">Impressum</a>)</p>
+<p>Ali Abuker, Werkstraße 12, 64807 Dieburg, E-Mail: abuker.osman97@gmail.com (siehe <a href="/impressum/">Impressum</a>)</p>
 <h2>Hosting</h2>
 <p>Diese Website wird bei GitHub Pages gehostet (GitHub Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA). Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie Ihre IP-Adresse in Server-Logfiles, um die Seite auszuliefern und vor Missbrauch zu schützen (Art. 6 Abs. 1 lit. f DSGVO). Die Übermittlung in die USA erfolgt auf Grundlage des EU-US Data Privacy Framework bzw. von Standardvertragsklauseln. Details: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub-Datenschutzerklärung</a>.</p>
 <h2>Ihre Rechte</h2>
