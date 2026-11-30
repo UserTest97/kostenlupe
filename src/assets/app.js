@@ -222,8 +222,11 @@ function check(){
     if((heat==='gas'||heat==='oel'||heat==='fern') && q('q-co2')==='nein'){ pct+=3; F.push({lvl:'bad',tag:'Kürzungsrecht 3 %',t:'CO₂-Kosten nicht ausgewiesen',
       p:'Seit 2023 muss der Vermieter die CO₂-Kosten nach dem Stufenmodell aufteilen und in der Heizkostenabrechnung ausweisen, samt Einstufung des Gebäudes. Fehlt das, dürfen Sie Ihren Heizkostenanteil um 3 % kürzen (§ 7 Abs. 4 CO2KostAufG).'+(heat==='fern'?' Bei Fernwärme gilt das, soweit sie fossil erzeugt wird – fragen Sie nach.':''),
       save:heiz*0.03, letter:'Die Heizkostenabrechnung weist weder den auf mich entfallenden Anteil an den Kohlendioxidkosten noch die Einstufung des Gebäudes aus. Ich kürze meinen Heizkostenanteil daher gemäß § 7 Abs. 4 CO2KostAufG um 3 % ('+eur(heiz*0.03)+').'}); }
-    if(q('q-info')==='nein'){ pct+=3; F.push({lvl:'warn',tag:'Kürzungsrecht 3 %',t:'Keine monatliche Verbrauchsinformation',
-      p:'Sind fernablesbare Zähler eingebaut, muss der Vermieter Ihnen monatlich Ihren Verbrauch mitteilen (§ 6a HeizkostenV). Bleibt das aus, dürfen Sie um 3 % kürzen (§ 12 Abs. 1 HeizkostenV).',
+    // Monatliche Verbrauchsinfo (§ 6a HeizkostenV) ist nur bei fernablesbarer Ausstattung Pflicht
+    if(q('q-info')==='nein' && q('q-fern')==='unklar'){ F.push({lvl:'warn',tag:'Prüfen',t:'Keine monatliche Verbrauchsinformation',
+      p:'Eine monatliche Verbrauchsinformation muss der Vermieter nur schicken, wenn fernablesbare Zähler eingebaut sind (§ 6a HeizkostenV). Klären Sie zuerst, ob Ihre Zähler fernablesbar sind, also ob noch jemand zum Ablesen in die Wohnung kommt. Nur dann dürfen Sie wegen fehlender Monatsinfos um 3 % kürzen (§ 12 Abs. 1 HeizkostenV).'}); }
+    if(q('q-info')==='nein' && q('q-fern')==='ja'){ pct+=3; F.push({lvl:'warn',tag:'Kürzungsrecht 3 %',t:'Keine monatliche Verbrauchsinformation',
+      p:'Bei fernablesbaren Zählern muss der Vermieter Ihnen monatlich Ihren Verbrauch mitteilen (§ 6a HeizkostenV). Bleibt das aus, dürfen Sie um 3 % kürzen (§ 12 Abs. 1 HeizkostenV).',
       save:heiz*0.03, letter:'Trotz fernablesbarer Ausstattung habe ich keine monatlichen Verbrauchsinformationen nach § 6a HeizkostenV erhalten. Ich kürze meinen Heizkostenanteil daher gemäß § 12 Abs. 1 HeizkostenV um 3 % ('+eur(heiz*0.03)+').'}); }
     var period2027 = end && end>=new Date(2027,0,1);
     if(q('q-fern')==='nein'){
