@@ -197,9 +197,9 @@ PAGES = [
 },
 {
  "path": "/nebenkostenabrechnung-frist/", "nav": "Fristen", "crumb": "Fristen", "article": True, "read": 5,
- "title": "Nebenkostenabrechnung Frist: Abrechnungs- & Einwendungsfrist erklärt",
+ "title": "Nebenkostenabrechnung: Frist für Vermieter und Mieter",
  "h1": "Nebenkostenabrechnung: Diese Fristen gelten für Vermieter und Mieter",
- "desc": "Bis wann muss die Nebenkostenabrechnung kommen, und wie lange können Sie widersprechen? Abrechnungsfrist, Einwendungsfrist und Verjährung mit Beispielen.",
+ "desc": "Bis wann muss die Nebenkostenabrechnung da sein? Abrechnungsfrist und Widerspruchsfrist mit Beispielen für 2025 und 2026 sowie einem kostenlosen Musterbrief.",
  "body": """
 <div class="tldr"><b>Kurz gesagt</b><ul>
 <li><b>Vermieter:</b> 12 Monate nach Ende des Abrechnungszeitraums muss die Abrechnung bei Ihnen sein.</li>
@@ -208,14 +208,16 @@ PAGES = [
 <h2>Die Abrechnungsfrist des Vermieters</h2>
 <p>Nach § 556 Abs. 3 Satz 2 BGB muss die Abrechnung „spätestens bis zum Ablauf des zwölften Monats nach Ende des Abrechnungszeitraums“ beim Mieter sein. Entscheidend ist der <b>Zugang</b>, nicht das Datum auf dem Brief.</p>
 <table><thead><tr><th>Abrechnungszeitraum</th><th>Abrechnung muss da sein bis</th></tr></thead><tbody>
-<tr><td>01.01.2024 – 31.12.2024</td><td>31.12.2025</td></tr>
 <tr><td>01.01.2025 – 31.12.2025</td><td>31.12.2026</td></tr>
-<tr><td>01.07.2024 – 30.06.2025</td><td>30.06.2026</td></tr></tbody></table>
+<tr><td>01.07.2025 – 30.06.2026</td><td>30.06.2027</td></tr>
+<tr><td>01.01.2026 – 31.12.2026</td><td>31.12.2027</td></tr></tbody></table>
+<h2>Nebenkostenabrechnung 2025: Frist bis 31. Dezember 2026</h2>
+<p>Wenn der Abrechnungszeitraum am 31. Dezember 2025 endete, muss Ihnen die Abrechnung spätestens am 31. Dezember 2026 zugehen. Endet Ihr Abrechnungszeitraum in einem anderen Monat, verschiebt sich die Frist entsprechend. Im <a href="/#pruefen">kostenlosen Nebenkosten-Check</a> können Sie das Ende Ihres Abrechnungszeitraums und das Zugangsdatum eingeben.</p>
 <p>Versäumt der Vermieter die Frist, ist eine Nachforderung ausgeschlossen, außer er hat die Verspätung nicht zu vertreten (§ 556 Abs. 3 Satz 3 BGB). Das wäre etwa der Fall, wenn der Grundsteuerbescheid der Gemeinde erst später kam. Ein Guthaben muss er Ihnen trotzdem auszahlen.</p>
 <h2>Ihre Einwendungsfrist als Mieter</h2>
 <p>Sie haben zwölf Monate ab Zugang der Abrechnung Zeit, Einwände zu erheben (§ 556 Abs. 3 Satz 5 BGB). Danach können Sie Fehler grundsätzlich nicht mehr geltend machen, sogar dann nicht, wenn Kosten gar nicht umlagefähig waren. Das hat der BGH ausdrücklich entschieden.</p>
 <blockquote><b>Ausnahme:</b> Ist die Abrechnung formell unwirksam, weil zum Beispiel die Gesamtkosten oder der Verteilerschlüssel fehlen, beginnt die Einwendungsfrist gar nicht erst (BGH, Urteil vom 08.12.2010, VIII ZR 27/10).</blockquote>
-<p><b>Tipp:</b> Warten Sie nicht bis zum letzten Tag. Schicken Sie den Widerspruch nachweisbar, zum Beispiel per Einwurf-Einschreiben.</p>
+<p>Wenn Sie Fehler finden, hilft Ihnen das <a href="/nebenkostenabrechnung-widerspruch-muster/">Muster für den Widerspruch gegen die Nebenkostenabrechnung</a>. Schicken Sie den Widerspruch nachweisbar, zum Beispiel per Einwurf-Einschreiben.</p>
 <h2>Bis wann muss ich die Nachzahlung leisten?</h2>
 <p>Eine korrekte Abrechnung wird nach einer angemessenen Prüfzeit fällig, in der Praxis meist nach rund 30 Tagen. Solange Ihnen die Belegeinsicht verweigert wird, dürfen Sie die Nachzahlung zurückhalten.</p>
 """,
@@ -363,7 +365,7 @@ PAGES = [
  "h1": "Widerspruch gegen die Nebenkostenabrechnung: Muster und Vorlage",
  "desc": "Kostenlose Vorlage für den Widerspruch gegen die Nebenkostenabrechnung, mit Belegeinsicht und Zurückbehaltung. Oder: Brief automatisch passend zu Ihren Fehlern erstellen.",
  "body": """
-<p>Ein Widerspruch muss nicht kompliziert sein. Wichtig sind drei Dinge: Nennen Sie die Abrechnung genau, beschreiben Sie jeden Fehler konkret und verlangen Sie Belegeinsicht. Schicken Sie den Brief nachweisbar und innerhalb von zwölf Monaten nach Erhalt der Abrechnung.</p>
+<p>Nennen Sie im Widerspruch den Abrechnungszeitraum, die beanstandeten Posten und den Grund für Ihre Einwände. Wenn nötig, fordern Sie Belegeinsicht an. Schicken Sie den Brief nachweisbar und achten Sie auf die <a href="/nebenkostenabrechnung-frist/">Einwendungsfrist ab Zugang der Nebenkostenabrechnung</a>.</p>
 <h2>Vorlage zum Kopieren</h2>
 <blockquote class="letter">[Ihr Name, Ihre Anschrift]
 
@@ -390,7 +392,7 @@ Ich bitte um eine korrigierte Abrechnung innerhalb von vier Wochen.
 Mit freundlichen Grüßen
 [Unterschrift]</blockquote>
 <h2>Noch einfacher: Brief automatisch erstellen</h2>
-<p>Unser <a href="/#pruefen">kostenloser Nebenkosten-Check</a> findet die Fehler in Ihrer Abrechnung und setzt sie mit Beträgen und Paragrafen direkt in den Brief ein. Sie müssen nur noch Name und Adresse ergänzen.</p>
+<p>Unser <a href="/#pruefen">kostenloser Nebenkosten-Check</a> markiert mögliche Fehler in Ihrer Abrechnung und setzt sie mit Beträgen und Paragrafen direkt in den Brief ein. Sie müssen nur noch Name und Adresse ergänzen.</p>
 <h2>Zahlen, zurückhalten oder unter Vorbehalt zahlen?</h2>
 <ul><li><b>Zurückhalten:</b> sinnvoll, wenn die Abrechnung formell unwirksam ist, zu spät kam oder die Belegeinsicht verweigert wird.</li>
 <li><b>Unter Vorbehalt zahlen:</b> der sichere Weg, wenn Sie unsicher sind. Zu viel Gezahltes können Sie zurückfordern.</li>
