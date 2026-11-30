@@ -335,7 +335,7 @@ PAGES = [
  "h1": "Betriebskostenspiegel: So viel zahlen Mieter im Durchschnitt",
  "desc": "Aktueller Betriebskostenspiegel des Deutschen Mieterbunds (Abrechnungsjahr 2024): 2,67 €/m² im Monat. Alle Durchschnittswerte je Kostenart zum Vergleich mit Ihrer Abrechnung.",
  "body": """
-<p>Der Deutsche Mieterbund wertet jedes Jahr Tausende Abrechnungen aus. Für das Abrechnungsjahr 2024 (veröffentlicht am 18.12.2025) lag der Durchschnitt bei <b>2,67 Euro pro Quadratmeter und Monat</b>, ein Plus von gut 6 Prozent gegenüber dem Vorjahr. Für eine 80-m²-Wohnung sind das bei allen Kostenarten rund 3.533 Euro im Jahr.</p>
+<p>Der Deutsche Mieterbund wertet jedes Jahr Tausende Abrechnungen aus. Für das Abrechnungsjahr 2024 (veröffentlicht am 18.12.2025) lag der Durchschnitt bei <b>2,67 Euro pro Quadratmeter und Monat</b>, ein Plus von gut 6 Prozent gegenüber dem Vorjahr. Für eine 80-m²-Wohnung entspricht der Durchschnitt 2.563,20 Euro im Jahr (2,67 × 80 × 12). Fallen alle erfassten Kostenarten an, nennt der Mieterbund 3,68 Euro pro Quadratmeter und Monat, also 3.532,80 Euro im Jahr bei 80 m².</p>
 <table><thead><tr><th>Kostenart</th><th>Ø €/m²/Monat</th><th>bei 70 m² pro Jahr</th></tr></thead><tbody>
 <tr><td>Heizung und Warmwasser</td><td>1,32 (Spitze 2,18)</td><td>ca. 1.109 €</td></tr>
 <tr><td>Hauswart</td><td>0,32</td><td>ca. 269 €</td></tr>
