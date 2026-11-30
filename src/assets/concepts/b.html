@@ -1,0 +1,97 @@
+<!doctype html><html lang="de"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Konzept B – Amtlich</title>
+<style>
+@font-face{font-family:Archivo;src:url(../fonts/archivo-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Archivo;src:url(../fonts/archivo-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Archivo;src:url(../fonts/archivo-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:SpaceMono;src:url(../fonts/space-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:SpaceMono;src:url(../fonts/space-mono-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--k:#0a0a0a;--w:#fff;--y:#ffe100;--g:#555}
+*{box-sizing:border-box}
+body{margin:0;background:var(--w);color:var(--k);font:400 17px/1.5 Archivo,Arial,sans-serif}
+.mono{font-family:SpaceMono,monospace}
+header{display:grid;grid-template-columns:auto 1fr auto auto auto;border-bottom:4px solid var(--k)}
+header>*{padding:16px 22px;border-right:2px solid var(--k);font:700 13px SpaceMono,monospace;text-transform:uppercase;letter-spacing:.04em;color:var(--k);text-decoration:none;display:flex;align-items:center}
+header .logo{font:900 22px Archivo,sans-serif;letter-spacing:-.02em}
+header .go{background:var(--k);color:var(--w);border-right:0}
+header .form-no{color:var(--g);font-weight:400}
+.hero{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);border-bottom:4px solid var(--k)}
+.hero-l{padding:36px 22px 30px;border-right:4px solid var(--k)}
+h1{font:900 clamp(40px,9.4vw,128px)/.86 Archivo,sans-serif;letter-spacing:-.035em;text-transform:uppercase;margin:0 0 28px}
+.lead{font-size:19px;max-width:54ch;margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:0}
+.btn{font:800 17px Archivo,sans-serif;text-transform:uppercase;letter-spacing:.02em;padding:18px 26px;border:4px solid var(--k);background:var(--k);color:var(--w);text-decoration:none;cursor:pointer}
+.btn.alt{background:var(--w);color:var(--k);margin-left:-4px}
+.btn:hover{background:var(--y);color:var(--k)}
+.hero-r{background:var(--y);display:flex;flex-direction:column;justify-content:space-between}
+.hero-r .lab{font:700 13px SpaceMono,monospace;text-transform:uppercase;letter-spacing:.04em;padding:16px 22px;border-bottom:2px solid var(--k)}
+.big{padding:22px;font:900 clamp(54px,7.4vw,104px)/.9 Archivo,sans-serif;letter-spacing:-.04em;white-space:nowrap}
+.big small{display:block;font:800 22px/1.1 Archivo,sans-serif;letter-spacing:0;text-transform:uppercase;margin-top:12px;white-space:normal}
+.lines{list-style:none;margin:0;padding:0;font:400 14px SpaceMono,monospace}
+.lines li{display:flex;justify-content:space-between;gap:12px;padding:11px 22px;border-top:2px solid var(--k)}
+.lines b{white-space:nowrap}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:4px solid var(--k);font:700 13px SpaceMono,monospace;text-transform:uppercase}
+.strip span{padding:12px 22px;border-right:2px solid var(--k)}
+.strip span:last-child{border-right:0}
+.form{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);border-bottom:4px solid var(--k)}
+.form-h{padding:22px;border-right:4px solid var(--k)}
+.form-h b{display:block;font:900 96px/.8 Archivo,sans-serif;letter-spacing:-.05em}
+h2{font:900 28px/1 Archivo,sans-serif;text-transform:uppercase;letter-spacing:-.02em;margin:16px 0 0}
+.cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.cell{border-right:2px solid var(--k);border-bottom:2px solid var(--k);padding:10px 14px 0}
+.cell:nth-child(3n){border-right:0}
+.cell label{display:block;font:700 11.5px SpaceMono,monospace;text-transform:uppercase;letter-spacing:.03em}
+.cell label i{font-style:normal;background:var(--k);color:var(--w);padding:1px 5px;margin-right:6px}
+.cell input{width:100%;border:0;background:none;font:800 26px Archivo,sans-serif;padding:8px 0 10px;color:var(--k);border-radius:0}
+.cell input:focus{outline:0;background:var(--y);box-shadow:0 0 0 10px var(--y)}
+.q{display:grid;grid-template-columns:minmax(0,1fr) auto;border-bottom:2px solid var(--k);align-items:stretch}
+.q p{margin:0;padding:16px 14px;font-size:17px}
+.seg{display:flex;border-left:2px solid var(--k)}
+.seg input{position:absolute;opacity:0}
+.seg label{display:flex;align-items:center;justify-content:center;padding:0 20px;font:800 14px Archivo,sans-serif;text-transform:uppercase;border-right:2px solid var(--k);cursor:pointer;white-space:nowrap;min-height:48px}
+.seg label:last-child{border-right:0}
+.seg input:checked+label{background:var(--k);color:var(--w)}
+.seg input:focus-visible+label{outline:4px solid var(--y);outline-offset:-4px}
+.finding{display:grid;grid-template-columns:minmax(0,1fr) auto;border-bottom:4px solid var(--k)}
+.finding .txt{padding:18px 14px}
+.finding h3{font:800 22px/1.15 Archivo,sans-serif;margin:8px 0 8px}
+.finding .tag{display:inline-block;background:var(--k);color:var(--y);font:700 12px SpaceMono,monospace;text-transform:uppercase;padding:3px 8px}
+.finding p{margin:0;max-width:66ch}
+.finding .save{background:var(--y);border-left:4px solid var(--k);padding:18px 22px;font:900 44px/1 Archivo,sans-serif;letter-spacing:-.03em;white-space:nowrap;display:flex;flex-direction:column;justify-content:center}
+.finding .save small{font:700 12px SpaceMono,monospace;letter-spacing:0;text-transform:uppercase;margin-bottom:6px}
+@media(max-width:820px){
+ header{grid-template-columns:1fr auto}
+ header .form-no,header .lk{display:none}
+ header>*{padding:13px 14px}
+ .hero,.form{grid-template-columns:1fr}
+ .hero-l{border-right:0;border-bottom:4px solid var(--k);padding:22px 14px}
+ .lead{font-size:17px}
+ .btn{flex:1 1 100%;text-align:center}.btn.alt{margin:-4px 0 0}
+ .strip{grid-template-columns:1fr 1fr}.strip span{padding:10px 14px;border-bottom:2px solid var(--k)}.strip span:nth-child(2n){border-right:0}.strip span:nth-child(n+3){border-bottom:0}
+ .form-h{border-right:0;border-bottom:4px solid var(--k);display:flex;gap:14px;align-items:flex-end;padding:14px}
+ .form-h b{font-size:60px}h2{font-size:22px}
+ .cells{grid-template-columns:1fr}.cell{border-right:0}
+ .q{grid-template-columns:1fr}.seg{border-left:0;border-top:2px solid var(--k)}.seg label{flex:1;padding:0 8px}
+ .finding{grid-template-columns:1fr}.finding .save{border-left:0;border-top:4px solid var(--k);font-size:38px;padding:14px}
+}
+</style></head><body>
+<header><a class="logo" href="#">KOSTENLUPE</a><span class="form-no">Formblatt NK-1 · Stand 2024</span><a class="lk" href="#">Ratgeber</a><a class="lk" href="#">Musterbrief</a><a class="go" href="#">Jetzt prüfen →</a></header>
+<section class="hero">
+<div class="hero-l"><h1>Neben&shy;kosten&shy;abrechnung prüfen.</h1>
+<p class="lead">Tragen Sie die Beträge aus Ihrer Abrechnung ein. Kostenlupe findet versäumte Fristen, Kosten, die Sie nicht zahlen müssen, und Ihre Kürzungsrechte bei den Heizkosten. Den Widerspruch gibt es gleich dazu.</p>
+<div class="btns"><a class="btn" href="#">Abrechnung prüfen</a><button class="btn alt">Beispiel laden</button></div></div>
+<div class="hero-r"><div class="lab">Beispiel · 68 m² · Gas</div>
+<div class="big">229,81&nbsp;€<small>zu viel berechnet</small></div>
+<ul class="lines"><li><span>Verwaltungskosten</span><b>96,00 €</b></li><li><span>Kabel-TV seit 7/2024</span><b>98,40 €</b></li><li><span>CO₂ nicht ausgewiesen</span><b>35,41 €</b></li></ul></div>
+</section>
+<div class="strip"><span>Kostenlos</span><span>Ohne Anmeldung</span><span>Ohne Upload</span><span>5 Minuten</span></div>
+<section class="form">
+<div class="form-h"><b>1</b><h2>Eckdaten der Abrechnung</h2></div>
+<div><div class="cells">
+<div class="cell"><label for="b1"><i>01</i>Wohnfläche m²</label><input id="b1" value="68"></div>
+<div class="cell"><label for="b2"><i>02</i>Vorauszahlungen €</label><input id="b2" value="2.040,00"></div>
+<div class="cell"><label for="b3"><i>03</i>Erhalten am</label><input id="b3" value="14.03.2026"></div></div>
+<div class="q"><p>Stehen bei jedem Posten die <b>Gesamtkosten des Hauses</b>?</p><div class="seg"><input type="radio" name="q1" id="q1a" checked><label for="q1a">Ja</label><input type="radio" name="q1" id="q1b"><label for="q1b">Nein</label><input type="radio" name="q1" id="q1c"><label for="q1c">Weiß nicht</label></div></div>
+<div class="q"><p>Stehen in der Heizkostenabrechnung die <b>CO₂-Kosten</b>?</p><div class="seg"><input type="radio" name="q2" id="q2a"><label for="q2a">Ja</label><input type="radio" name="q2" id="q2b" checked><label for="q2b">Nein</label><input type="radio" name="q2" id="q2c"><label for="q2c">Weiß nicht</label></div></div>
+<div class="finding"><div class="txt"><span class="tag">Nicht umlagefähig</span><h3>Verwaltungskosten: 96,00 €</h3><p>Verwaltungs-, Instandhaltungs- und Reparaturkosten sind keine Betriebskosten und dürfen nicht auf Mieter umgelegt werden (§ 1 Abs. 2 BetrKV).</p></div><div class="save"><small>Ersparnis</small>96,00&nbsp;€</div></div>
+</div></section>
+</body></html>

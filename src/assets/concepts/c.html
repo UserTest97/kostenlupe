@@ -1,0 +1,83 @@
+<!doctype html><html lang="de"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Konzept C – Kassenbon</title>
+<style>
+@font-face{font-family:SpaceMono;src:url(../fonts/space-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:SpaceMono;src:url(../fonts/space-mono-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Archivo;src:url(../fonts/archivo-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{--bg:#16224a;--bon:#fff;--k:#14151a;--g:#555a66;--pink:#ff5a7a;--hl:#d81b4a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--k);font:400 15px/1.55 SpaceMono,ui-monospace,monospace}
+header{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto;padding:18px 20px;color:#fff}
+header a{color:#fff;font-size:13px;margin-left:20px;text-underline-offset:4px}
+header .logo{font:800 22px Archivo,sans-serif;margin:0;text-decoration:none;letter-spacing:-.01em}
+header .logo::before{content:"✂ ";color:var(--pink)}
+.stage{max-width:1100px;margin:0 auto;padding:18px 20px 80px;display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:60px;align-items:start}
+.pitch{color:#fff;padding-top:46px;position:sticky;top:20px}
+h1{font:800 clamp(34px,5vw,62px)/1 Archivo,sans-serif;letter-spacing:-.025em;margin:0 0 22px}
+h1 span{color:var(--pink)}
+.pitch p{font-size:16px;max-width:46ch;color:#dfe4f5;margin:0 0 26px}
+.btn{display:inline-block;font:700 15px SpaceMono,monospace;text-transform:uppercase;background:var(--pink);color:#1a0a10;padding:15px 22px;text-decoration:none;border:0;cursor:pointer}
+.btn.alt{background:none;color:#fff;border:1.5px dashed #fff;margin-left:10px}
+.bon{background:var(--bon);padding:26px 24px 34px;position:relative;transform:rotate(1.2deg)}
+.bon::after{content:"";position:absolute;left:0;right:0;bottom:-11px;height:12px;background:linear-gradient(135deg,var(--bon) 8px,transparent 0) 0 0/16px 12px,linear-gradient(-135deg,var(--bon) 8px,transparent 0) 0 0/16px 12px}
+.c{text-align:center}
+.bon .t{font-weight:700;font-size:17px;letter-spacing:.12em}
+.bon small{font-size:12px;color:var(--g)}
+hr{border:0;border-top:1.5px dashed var(--k);margin:14px 0}
+.l{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.l span:first-child{flex:1;display:flex;gap:6px;align-items:baseline}
+.l span:first-child::after{content:"";flex:1;border-bottom:1.5px dotted var(--g);transform:translateY(-4px)}
+.l b{white-space:nowrap}
+.l.x b{color:var(--hl)}
+.l.x small{display:block}
+.why{display:block;font-size:12px;color:var(--hl);margin:-2px 0 6px}
+.zuviel{border:2px solid var(--k);padding:12px;margin:16px 0;text-align:center}
+.zuviel b{display:block;font-size:34px;line-height:1.1;letter-spacing:-.02em}
+.zuviel span{font-weight:700;letter-spacing:.14em;font-size:13px}
+.bar{height:46px;margin:18px 0 6px;background:repeating-linear-gradient(90deg,var(--k) 0 2px,transparent 2px 5px,var(--k) 5px 6px,transparent 6px 9px,var(--k) 9px 12px,transparent 12px 14px)}
+.bon.form{transform:rotate(-.6deg);margin-top:46px}
+.bon label.f{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--g);margin-top:12px}
+.bon input[type=text]{width:100%;font:700 18px SpaceMono,monospace;border:0;border-bottom:1.5px dashed var(--k);padding:6px 0;background:none;color:var(--k);border-radius:0}
+.bon input[type=text]:focus{outline:2px solid var(--hl);outline-offset:3px}
+.q p{margin:14px 0 8px}
+.seg{display:flex;gap:6px}
+.seg input{position:absolute;opacity:0}
+.seg label{flex:1;text-align:center;border:1.5px solid var(--k);padding:9px 4px;font-size:13px;cursor:pointer;white-space:nowrap}
+.seg input:checked+label{background:var(--k);color:#fff}
+.seg input:focus-visible+label{outline:2px solid var(--hl);outline-offset:2px}
+@media(max-width:900px){
+ header a:not(.logo):not(.go){display:none}
+ .stage{grid-template-columns:1fr;gap:28px;padding:6px 14px 60px}
+ .pitch{position:static;padding-top:14px}
+ .btn{display:block;text-align:center;width:100%}.btn.alt{margin:10px 0 0}
+ .bon{transform:none;padding:22px 16px 30px}.bon.form{transform:none;margin-top:36px}
+}
+</style></head><body>
+<header><a class="logo" href="#">Kostenlupe</a><nav><a href="#">Ratgeber</a><a href="#">Musterbrief</a><a class="go" href="#">Jetzt prüfen</a></nav></header>
+<div class="stage">
+<div class="pitch"><h1>Nebenkosten&shy;abrechnung prüfen. <span>Hier ist die Quittung.</span></h1>
+<p>Tragen Sie die Beträge aus Ihrer Abrechnung ein. Kostenlupe findet versäumte Fristen, Kosten, die Sie nicht zahlen müssen, und Ihre Kürzungsrechte bei den Heizkosten. Den Widerspruch gibt es gleich dazu.</p>
+<a class="btn" href="#">Abrechnung prüfen</a><button class="btn alt">Beispiel laden</button></div>
+<div>
+<div class="bon">
+<p class="c t">*** KOSTENLUPE ***</p><p class="c"><small>Prüfbeleg · Beispiel · 68 m² · Gas<br>kostenlos · ohne Upload</small></p><hr>
+<div class="l"><span>Heizung/Warmwasser</span><b>1.180,40</b></div>
+<div class="l"><span>Hauswart</span><b>412,00</b></div>
+<div class="l"><span>6 weitere Posten</span><b>1.114,90</b></div>
+<div class="l x"><span>Kabel-TV</span><b>−98,40</b></div><span class="why">seit 01.07.2024 nicht umlagefähig</span>
+<div class="l x"><span>Verwaltung</span><b>−96,00</b></div><span class="why">§ 1 Abs. 2 BetrKV</span>
+<div class="l x"><span>CO₂ fehlt (3 %)</span><b>−35,41</b></div><span class="why">§ 7 Abs. 4 CO2KostAufG</span>
+<div class="zuviel"><span>ZU VIEL BERECHNET</span><b>229,81 EUR</b></div>
+<div class="l"><span>Nachzahlung laut Vermieter</span><b>861,70</b></div>
+<div class="l"><span><b>Nachzahlung geprüft</b></span><b>631,89</b></div>
+<hr><p class="c"><small>Widerspruch bis 14.03.2027 möglich<br>§ 556 Abs. 3 BGB</small></p><div class="bar"></div><p class="c"><small>Vielen Dank fürs Nachrechnen.</small></p>
+</div>
+<div class="bon form">
+<p class="c t">1 / ECKDATEN</p><hr>
+<label class="f" for="c1">Wohnfläche m²</label><input type="text" id="c1" value="68">
+<label class="f" for="c2">Vorauszahlungen €</label><input type="text" id="c2" value="2.040,00">
+<hr>
+<div class="q"><p>Stehen bei jedem Posten die <b>Gesamtkosten des Hauses</b>?</p><div class="seg"><input type="radio" name="q1" id="q1a" checked><label for="q1a">Ja</label><input type="radio" name="q1" id="q1b"><label for="q1b">Nein</label><input type="radio" name="q1" id="q1c"><label for="q1c">Weiß nicht</label></div></div>
+<div class="q"><p>Stehen in der Heizkostenabrechnung die <b>CO₂-Kosten</b>?</p><div class="seg"><input type="radio" name="q2" id="q2a"><label for="q2a">Ja</label><input type="radio" name="q2" id="q2b" checked><label for="q2b">Nein</label><input type="radio" name="q2" id="q2c"><label for="q2c">Weiß nicht</label></div></div>
+</div>
+</div></div>
+</body></html>
