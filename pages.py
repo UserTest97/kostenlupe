@@ -35,7 +35,7 @@ HOME_BODY = """
 <div class="btn-row"><a class="btn big" href="#pruefen">Abrechnung prüfen</a><button type="button" class="btn alt big" id="example-hero">Beispiel laden</button></div>
 <ol class="how"><li><b>1</b>Beträge eintragen</li><li><b>2</b>Prüfbeleg lesen</li><li><b>3</b>Widerspruch abschicken</li></ol>
 </div>
-<div class="bon hero-bon" role="img" aria-label="Beispiel-Prüfbeleg für eine Wohnung mit 68 m² und Gasheizung: Der Vermieter verlangt 861,70 € Nachzahlung. Kabel-TV (98,40 €) und Verwaltung (96,00 €) sind nicht umlagefähig, die Heizkosten werden um 3 % gekürzt (35,41 €). Zu viel berechnet: 229,81 €. Nachzahlung nach Prüfung: 631,89 €.">
+<div class="printer"><div class="bon hero-bon" role="img" aria-label="Beispiel-Prüfbeleg für eine Wohnung mit 68 m² und Gasheizung: Der Vermieter verlangt 861,70 € Nachzahlung. Kabel-TV (98,40 €) und Verwaltung (96,00 €) sind nicht umlagefähig, die Heizkosten werden um 3 % gekürzt (35,41 €). Zu viel berechnet: 229,81 €. Nachzahlung nach Prüfung: 631,89 €.">
 <p class="c t">*** KOSTENLUPE ***</p>
 <p class="c sm">Prüfbeleg · Beispiel · 68&nbsp;m² · Gas<br>kostenlos · ohne Upload</p><hr>
 <p class="cap">Laut Vermieter</p>
@@ -58,6 +58,12 @@ HOME_BODY = """
 <div class="barcode"></div>
 <p class="c sm">Vielen Dank fürs Nachrechnen.</p>
 </div>
+<span class="cut" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#ff5a7a" stroke-width="2.8" stroke-linecap="square"><g><circle cx="8" cy="9" r="4.4"/><path d="M12 11.6 29 23.5"/></g><g><circle cx="8" cy="23" r="4.4"/><path d="M12 20.4 29 8.5"/></g></svg></span>
+</div>
+<script>/* Bon-Animation erst starten, wenn der Bon im Bild ist. ?seek=500 friert sie zum Prüfen bei 500 ms ein. */
+(function(p,d){var m=/[?&]seek=([0-9]+)/.exec(location.search);if(m){d.style.setProperty('--seek',m[1]+'ms');d.classList.add('seek');return}
+if(!p||!('IntersectionObserver' in window))return;p.classList.add('wait');
+new IntersectionObserver(function(e,o){if(e[0].isIntersecting){p.classList.remove('wait');o.disconnect()}},{threshold:.15}).observe(p)})(document.querySelector('.printer'),document.documentElement)</script>
 </div></section>
 
 <div class="wrap" id="pruefen">
@@ -109,7 +115,7 @@ HOME_BODY = """
 <section class="step hidden" id="ergebnis" aria-live="polite">
 <div class="stamp" aria-hidden="true">Geprüft<small>nur auf Ihrem Gerät</small></div>
 <h2><span class="n">Prüfbeleg</span>Ihr Ergebnis</h2>
-<div id="findings"></div>
+<div class="printer"><div id="findings"></div></div>
 <div id="letter-box" class="hidden">
 <h3 style="margin-top:28px">Ihr Widerspruch – fertig zum Abschicken</h3>
 <p class="note" id="no-letter">Wir haben keine klaren Fehler gefunden. Der Brief enthält deshalb nur die Bitte um Belegeinsicht – damit können Sie die Zahlen selbst kontrollieren.</p>
