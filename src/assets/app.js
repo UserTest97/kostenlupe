@@ -285,6 +285,9 @@ function render(F, S){
   }
   html+='<div class="bon-foot"><p class="c sm">Widerspruch: 12 Monate ab Zugang<br>§ 556 Abs. 3 BGB</p><div class="barcode"></div><p class="c sm">Vielen Dank fürs Nachrechnen.</p></div>';
   $('#findings').innerHTML=html;
+  // Druck-Animation nur beim ersten Ergebnis pro Seitenaufruf (reine Anzeige, siehe style.css „Bewegung“)
+  if(!render.printed){ render.printed=true; var eg=$('#ergebnis'); eg.classList.add('print');
+    if(!document.documentElement.classList.contains('seek')) setTimeout(function(){ eg.classList.remove('print'); },1700); }
   $('#ergebnis').classList.remove('hidden');
   var hasLetter=F.some(function(f){return f.letter;});
   $('#letter-box').classList.toggle('hidden', false);

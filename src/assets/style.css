@@ -93,7 +93,7 @@ mark{background:none;color:var(--pink)}
 .how{list-style:none;display:flex;flex-wrap:wrap;gap:10px 22px;margin:40px 0 0;padding:18px 0 0;border-top:1.5px dashed var(--line);font:400 13px/1.4 var(--mono);color:#fff}
 .how li{display:flex;align-items:center;gap:10px}
 .how b{display:grid;place-items:center;width:26px;height:26px;border:1.5px solid var(--pink);color:var(--pink);font-weight:700}
-.hero-bon{padding:28px 26px 34px;transform:rotate(1.2deg)}
+.hero-bon{padding:28px 26px 34px;--tilt:1.2deg;transform:rotate(var(--tilt))}
 .hero-bon .cap{margin-top:2px}
 
 /* ---------- Formular: links die Position, rechts der Eingabe-Beleg ---------- */
@@ -161,7 +161,8 @@ textarea{min-height:120px;resize:vertical}
 #ergebnis{grid-template-rows:auto 1fr auto;scroll-margin-top:0}
 #ergebnis>h2{grid-column:1;grid-row:1}
 #ergebnis>.stamp{grid-column:1;grid-row:2;align-self:start;margin:34px 0 0 6px;position:sticky;top:40px}
-#findings{grid-column:2;grid-row:1/span 2;min-width:0;padding:30px 32px 30px}
+#ergebnis>.printer{grid-column:2;grid-row:1/span 2;min-width:0}
+#findings{padding:30px 32px 30px}
 #letter-box{grid-column:2;grid-row:3;min-width:0}
 .stamp{width:fit-content;border:4px double var(--pink);color:var(--pink);padding:10px 16px;font:700 19px/1.1 var(--mono);letter-spacing:.16em;text-transform:uppercase;text-align:center;transform:rotate(-5deg)}
 .stamp small{display:block;font-size:10.5px;font-weight:400;letter-spacing:.08em;margin-top:6px}
@@ -302,7 +303,8 @@ textarea{min-height:120px;resize:vertical}
 @media(max-width:1020px){
   .stage{grid-template-columns:1fr;gap:44px;padding-top:20px;padding-bottom:72px}
   .pitch{padding-top:14px}
-  .hero-bon{transform:none;max-width:520px}
+  .hero-bon{transform:none;--tilt:0deg}
+  .hero .printer{max-width:520px}
   .step,#ergebnis{display:block}
   .step-head{position:static;margin-bottom:26px}
   .step .sub{max-width:60ch}
@@ -333,7 +335,8 @@ textarea{min-height:120px;resize:vertical}
   .btn-row>.btn.big{flex:1 1 100%}
   #findings{padding:24px 16px 26px}
   .summary{grid-template-columns:1fr 1fr}
-  .kpi.sum{grid-column:1/-1;border-bottom:1.5px dashed var(--k)}
+  .kpi.sum{grid-column:1/-1}
+  .kpi.sum~.kpi{border-top:1.5px dashed var(--k)}
   .kpi.sum+.kpi{border-left:0}
   .kpi.sum .v{font-size:36px}
   .finding p{font-size:16.5px}
@@ -405,3 +408,59 @@ textarea{min-height:120px;resize:vertical}
   .print-only{display:block!important;white-space:pre-wrap;font-family:var(--mono);font-size:11pt;line-height:1.5;margin:0;color:#000}
   #brief{border:0;min-height:0;font-family:var(--mono);font-size:11pt}
 }
+
+/* ---------- Bewegung: Der Bon läuft aus dem Drucker ----------
+   Ruhezustand = fertiges Layout. Alle Animationen laufen einmal und füllen nur rückwärts
+   (backwards), danach gilt wieder das normale CSS. Ohne JS startet der Hero-Bon direkt beim Laden.
+   Ablauf Hero (1,45 s):  0–0,70 Druck · 0,76–1,18 Schnitt · 1,18–1,45 Bon kippt, Schlitz blendet aus
+   Ablauf Ergebnis (1,42 s): 0,15–0,85 Druck · 0,88–1,06 Abriss · 0,92 Stempel Summe · 1,12 Stempel „Geprüft“
+   --seek: nur zum Prüfen (?seek=500 hält alles bei 500 ms an). */
+.printer{position:relative}
+/* Druckerschlitz (::before) und noch nicht abgeschnittener Papierstreifen (::after) – nur während der Animation sichtbar */
+.printer::before,.printer::after{content:"";position:absolute;pointer-events:none;opacity:0}
+.printer::before{z-index:2;left:-10px;right:-10px;top:-34px;height:10px;background:var(--bg2);border:1.5px solid var(--line)}
+.printer::after{z-index:1;left:0;right:0;top:-24px;height:25px;background:var(--bon)}
+/* Schere: Die Spur ist so breit wie der Bon, die Schere sitzt am rechten Ende; Schnittpunkt der Klingen = Spur-Ende */
+.cut{position:absolute;z-index:3;left:0;right:0;top:-26px;height:40px;pointer-events:none}
+.cut svg{position:absolute;right:-16px;top:0;width:40px;height:40px;max-width:none;opacity:0}
+.cut g{transform-origin:20.6px 16px}
+
+@keyframes pr-clip{from{clip-path:inset(-34px -30px -60px -30px)}}
+@keyframes pr-slot{0%,81%{opacity:1}100%{opacity:0}}
+@keyframes pr-strip{from{opacity:1;clip-path:inset(0 0 0 0)}to{opacity:1;clip-path:inset(0 0 0 100%)}}
+@keyframes pr-hero{
+  0%{transform:translateY(-100%) rotate(0deg);animation-timing-function:cubic-bezier(.3,.55,.4,1)}
+  48%{transform:translateY(0) rotate(0deg)}
+  81%{transform:translateY(0) rotate(0deg);animation-timing-function:cubic-bezier(.3,0,.3,1)}
+  100%{transform:translateY(0) rotate(var(--tilt))}}
+@keyframes pr-run{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+@keyframes pr-scis{0%{opacity:0}13%,80%{opacity:1}100%{opacity:0}}
+@keyframes pr-snip{to{transform:rotate(-13deg)}}
+@keyframes pr-snip2{to{transform:rotate(13deg)}}
+@keyframes pr-out{from{transform:translateY(max(-100%,-460px))}to{transform:translateY(0)}}
+@keyframes pr-stamp{0%{opacity:0;transform:scale(1.22) rotate(-3deg)}60%{opacity:1;transform:scale(.97) rotate(0deg)}100%{opacity:1;transform:scale(1) rotate(0deg)}}
+@keyframes pr-stamp2{0%{opacity:0;transform:scale(1.5) rotate(-12deg)}60%{opacity:1;transform:scale(.96) rotate(-5deg)}100%{opacity:1;transform:scale(1) rotate(-5deg)}}
+
+/* Hero */
+.hero .printer{animation:pr-clip .7s step-end calc(0s - var(--seek,0s)) backwards}
+.hero .printer::before{animation:pr-slot 1.45s linear calc(0s - var(--seek,0s)) backwards}
+.hero .printer::after{animation:pr-strip .42s linear calc(.76s - var(--seek,0s)) backwards}
+.hero .hero-bon{animation:pr-hero 1.45s linear calc(0s - var(--seek,0s)) backwards}
+.hero .cut{animation:pr-run .42s linear calc(.76s - var(--seek,0s)) backwards}
+.hero .cut svg{animation:pr-scis .62s linear calc(.68s - var(--seek,0s)) backwards}
+.hero .cut g{animation:pr-snip .105s ease-in-out calc(.76s - var(--seek,0s)) 4 alternate}
+.hero .cut g+g{animation-name:pr-snip2}
+
+/* Ergebnis (Klasse .print setzt app.js beim ersten Prüfen) */
+#ergebnis.print .printer{animation:pr-clip .85s step-end calc(0s - var(--seek,0s)) backwards}
+#ergebnis.print .printer::before{animation:pr-slot 1.35s linear calc(0s - var(--seek,0s)) backwards}
+#ergebnis.print .printer::after{animation:pr-strip .18s linear calc(.88s - var(--seek,0s)) backwards}
+#ergebnis.print #findings{animation:pr-out .7s cubic-bezier(.3,.55,.4,1) calc(.15s - var(--seek,0s)) backwards}
+#ergebnis.print .kpi.sum{animation:pr-stamp .28s ease-in calc(.92s - var(--seek,0s)) backwards}
+#ergebnis.print .summary{overflow:hidden} /* Stempel wird beim Aufsetzen nicht breiter als der Rahmen (kein Querscrollen mobil) */
+#ergebnis.print>.stamp{animation:pr-stamp2 .3s ease-in calc(1.12s - var(--seek,0s)) backwards}
+
+/* Warten, bis der Bon im Bild ist (.wait) bzw. Standbild zum Prüfen (.seek) */
+.printer.wait,.printer.wait::before,.printer.wait::after,.printer.wait *,.printer.wait *::before,.printer.wait *::after,
+.seek .printer,.seek .printer::before,.seek .printer::after,.seek .printer *,.seek .printer *::before,.seek .printer *::after,
+.seek #ergebnis>.stamp{animation-play-state:paused!important}
