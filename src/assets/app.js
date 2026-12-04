@@ -230,11 +230,11 @@ function check(){
       save:heiz*0.03, letter:'Trotz fernablesbarer Ausstattung habe ich keine monatlichen Verbrauchsinformationen nach § 6a HeizkostenV erhalten. Ich kürze meinen Heizkostenanteil daher gemäß § 12 Abs. 1 HeizkostenV um 3 % ('+eur(heiz*0.03)+').'}); }
     var period2027 = end && end>=new Date(2027,0,1);
     if(q('q-fern')==='nein'){
-      if(period2027){ pct+=3; F.push({lvl:'warn',tag:'Kürzungsrecht 3 %',t:'Zähler nicht fernablesbar',
-        p:'Seit dem 1. Januar 2027 müssen Heizkostenverteiler und Wärmezähler fernablesbar sein (§ 5 HeizkostenV). Ohne anerkannte Ausnahme dürfen Sie für Zeiträume ab 2027 um 3 % kürzen.',
-        save:heiz*0.03, letter:'Die Ausstattung zur Verbrauchserfassung ist entgegen § 5 HeizkostenV nicht fernablesbar. Ich kürze meinen Heizkostenanteil daher gemäß § 12 Abs. 1 HeizkostenV um 3 % ('+eur(heiz*0.03)+').'}); }
-      else F.push({lvl:'info',tag:'Gut zu wissen',t:'Ab 2027: 3 % Kürzung bei alten Zählern',
-        p:'Bis 31. Dezember 2026 müssen alle Heizkostenverteiler und Wärmezähler fernablesbar sein. Hängen danach noch alte Geräte, dürfen Sie Ihren Heizkostenanteil in der nächsten Abrechnung um 3 % kürzen.'});
+      // Ob die Umrüstpflicht (§ 5 HeizkostenV) im Einzelfall gilt, klärt das Formular nicht – daher nur Prüfhinweis, kein Abzug, kein Brieftext
+      if(period2027){ F.push({lvl:'warn',tag:'Prüfen',t:'Zähler nicht fernablesbar',
+        p:'Bis 31. Dezember 2026 mussten Heizkostenverteiler und Wärmezähler grundsätzlich fernablesbar sein (§ 5 HeizkostenV). Gilt diese Pflicht für Ihr Haus und gibt es keine Ausnahme, kann ein Kürzungsrecht von 3 % für die Zeit ab 2027 bestehen (§ 12 HeizkostenV). Ob das bei Ihnen zutrifft, kann dieser Check nicht feststellen. Fragen Sie den Vermieter, warum nicht umgerüstet wurde, oder lassen Sie es beim Mieterverein prüfen.'}); }
+      else F.push({lvl:'info',tag:'Gut zu wissen',t:'Ab 2027: mögliches Kürzungsrecht bei alten Zählern',
+        p:'Bis 31. Dezember 2026 müssen Heizkostenverteiler und Wärmezähler grundsätzlich fernablesbar sein (§ 5 HeizkostenV). Hängen danach noch alte Geräte und gilt keine Ausnahme, kann in späteren Abrechnungen ein Kürzungsrecht bestehen. Prüfen Sie das dann im Einzelfall.'});
     }
     savings+=heiz*Math.min(pct,24)/100;
   }
