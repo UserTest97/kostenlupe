@@ -20,10 +20,10 @@ var CATS = [
   {id:'aufzug',    name:'Aufzug', en:'Lift',                          avg:0.20, ok:'yes'},
   {id:'strasse',   name:'Straßenreinigung / Winterdienst', en:'Street cleaning / winter service', avg:0.04, ok:'yes'},
   {id:'schornstein',name:'Schornsteinreinigung', en:'Chimney sweeping',           avg:0.04, ok:'yes'},
-  {id:'kabel',     name:'Kabel-TV / Gemeinschaftsantenne', en:'Cable TV / shared antenna', avg:0.07, ok:'cable', hint:ui('Seit 1.7.2024 nicht mehr umlagefähig', 'Check cable subscription fees from 1 July 2024')},
+  {id:'kabel',     name:'Kabel-TV / Gemeinschaftsantenne', en:'Cable TV / shared antenna', avg:0.07, ok:'cable', hint:ui('Seit 1.7.2024 nicht mehr umlagefähig', 'Cable subscriptions excluded from 1 July 2024')},
   {id:'sonstige',  name:'Sonstige Betriebskosten', en:'Other operating costs',         avg:0.07, ok:'contract', hint:ui('Nur wenn im Mietvertrag einzeln benannt', 'Must be individually named in the tenancy agreement')},
   {id:'verwaltung',name:'Verwaltungskosten', en:'Administration',               ok:'no', hint:ui('Nicht umlagefähig (§ 1 Abs. 2 BetrKV)', 'Cannot be passed on (§ 1 Abs. 2 BetrKV)')},
-  {id:'reparatur', name:'Reparatur / Instandhaltung', en:'Repairs / restoration',      ok:'no', hint:ui('Nicht umlagefähig (§ 1 Abs. 2 BetrKV)', 'Cannot be passed on (§ 1 Abs. 2 BetrKV)')},
+  {id:'reparatur', name:'Reparatur / Instandhaltung', en:'Repairs and maintenance',      ok:'no', hint:ui('Nicht umlagefähig (§ 1 Abs. 2 BetrKV)', 'Cannot be passed on (§ 1 Abs. 2 BetrKV)')},
   {id:'bank',      name:'Kontoführung / Porto / Mahnkosten', en:'Bank fees / postage / reminder fees',ok:'no', hint:ui('Gehören zu den Verwaltungskosten', 'Part of administration costs')},
   {id:'ruecklage', name:'Instandhaltungsrücklage', en:'Maintenance reserve',         ok:'no', hint:ui('Nicht umlagefähig', 'Cannot be passed on')},
   {id:'andere',    name:'Anderer Posten (frei benennen)', en:'Custom item',  ok:'unknown'}
@@ -262,7 +262,7 @@ function render(F, S){
   var order={bad:0,warn:1,info:2,ok:3};
   F.sort(function(a,b){return order[a.lvl]-order[b.lvl];});
   var nBad=F.filter(function(f){return f.lvl==='bad';}).length, nWarn=F.filter(function(f){return f.lvl==='warn';}).length;
-  var html='<p class="c t">*** KOSTENLUPE ***</p><p class="c sm">'+ui('Prüfbeleg · ', 'Check receipt · ')+fmtDate(new Date())+'<br>'+ui('nur auf Ihrem Gerät erstellt', 'created on your device')+'</p>'+
+  var html='<p class="c t">*** KOSTENLUPE ***</p><p class="c sm">'+ui('Prüfbeleg · ', 'Review summary · ')+fmtDate(new Date())+'<br>'+ui('nur auf Ihrem Gerät erstellt', 'created on your device')+'</p>'+
     '<div class="summary">'+
     '<div class="kpi sum"><div class="l">'+(S.savings>0?ui('Zu viel berechnet', "Estimated overcharge"):ui('Mögliche Ersparnis', "Potential savings"))+'</div><div class="v">'+eur(S.savings)+'</div><div class="s">'+ui('Schätzung nach Ihren Angaben', 'Estimate based on your entries')+'</div></div>'+
     '<div class="kpi '+(nBad?'bad':'')+'"><div class="v">'+nBad+'</div><div class="l">'+ui('klare Fehler gefunden', 'errors flagged')+'</div></div>'+
@@ -285,7 +285,7 @@ function render(F, S){
       html+='<tr><td>'+esc(b.label)+'</td><td class="num">'+num(b.pm)+'</td><td class="num">'+num(b.avg)+'</td><td><div class="bar" title="'+num(ratio)+ui('-fach', ' times the average')+'"><i class="'+cls+'" style="width:'+w+'%"></i></div></td></tr>'; });
     html+='</tbody></table><p class="note">'+ui('Werte in €/m² pro Monat. Quelle der Durchschnittswerte: Betriebskostenspiegel des Deutschen Mieterbunds, Abrechnungsjahr 2024.', 'Figures in €/m² per month. Source: Deutscher Mieterbund operating cost index, 2024 billing year.')+'</p>';
   }
-  html+='<div class="bon-foot"><p class="c sm">'+ui('Widerspruch: 12 Monate ab Zugang', 'Objection period: 12 months from receipt')+'<br>§ 556 Abs. 3 BGB</p><div class="barcode"></div><p class="c sm">'+ui('Vielen Dank fürs Nachrechnen.', 'End of your check.')+'</p></div>';
+  html+='<div class="bon-foot"><p class="c sm">'+ui('Widerspruch: 12 Monate ab Zugang', 'Objection period: 12 months from receipt')+'<br>§ 556 Abs. 3 BGB</p><div class="barcode"></div><p class="c sm">'+ui('Vielen Dank fürs Nachrechnen.', 'Thank you for checking your statement.')+'</p></div>';
   $('#findings').innerHTML=html;
   // Druck-Animation nur beim ersten Ergebnis pro Seitenaufruf (reine Anzeige, siehe style.css „Bewegung“)
   if(!render.printed){ render.printed=true; var eg=$('#ergebnis'); eg.classList.add('print');

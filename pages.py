@@ -21,7 +21,7 @@ HOME_FAQ = [
     ("Wie lange habe ich Zeit, der Abrechnung zu widersprechen?",
      "Zwölf Monate ab Zugang der Abrechnung (§ 556 Abs. 3 Satz 5 BGB). Danach sind Einwendungen grundsätzlich ausgeschlossen, außer Sie haben die Verspätung nicht zu vertreten. Der Check zeigt das rechnerische Fristende."),
     ("Muss ich eine Nachzahlung trotzdem erst einmal zahlen?",
-     "Nicht unbedingt. Ist die Abrechnung formell unwirksam oder verweigert der Vermieter die Belegeinsicht, ist die Nachzahlung nicht fällig. Kam die Abrechnung später als zwölf Monate nach Ende des Abrechnungszeitraums, entfällt die Nachforderung in der Regel ganz. Wer sicher gehen will, zahlt unter Vorbehalt."),
+     "Das hängt vom Einzelfall ab. Formelle Fehler können die Fälligkeit beeinflussen. Verweigert der Vermieter eine berechtigte Belegeinsicht, kann ein vorübergehendes Leistungsverweigerungsrecht bestehen. Nach Ablauf der zwölfmonatigen Abrechnungsfrist ist eine Nachforderung grundsätzlich ausgeschlossen, außer der Vermieter hat die Verspätung nicht zu vertreten. Sie können unter ausdrücklichem Vorbehalt der Rückforderung zahlen. Lassen Sie sich vor dem Zurückhalten von Geld beraten."),
     ("Ersetzt das Tool einen Anwalt oder Mieterverein?",
      "Nein. Der Check zeigt typische Fehler und gibt allgemeine Informationen. Er ist keine Rechtsberatung. Bei größeren Beträgen oder Streit hilft der örtliche Mieterverein oder ein Fachanwalt für Mietrecht."),
 ]
@@ -207,7 +207,7 @@ Mit freundlichen Grüßen
 
 PAGES = [
 {
- "published": "2026-11-30", "modified": "2026-11-30",
+ "published": "2026-11-30", "modified": "2026-12-28",
  "path": "/nebenkostenabrechnung-pruefen/", "nav": "Abrechnung prüfen: Anleitung", "crumb": "Nebenkostenabrechnung prüfen", "article": True, "read": 7,
  "title": "Nebenkostenabrechnung prüfen: Checkliste in 7 Schritten (2026)",
  "h1": "Nebenkostenabrechnung prüfen: Die Checkliste in 7 Schritten",
@@ -225,7 +225,7 @@ PAGES = [
 <h2>3. Sind die Pflichtangaben vollständig?</h2>
 <p>Nach der Rechtsprechung des Bundesgerichtshofs muss jede Abrechnung mindestens enthalten:</p>
 <ul><li>den Abrechnungszeitraum,</li><li>die Gesamtkosten je Kostenart,</li><li>den Verteilerschlüssel, verständlich erklärt,</li><li>Ihren Anteil an den Kosten,</li><li>den Abzug Ihrer Vorauszahlungen.</li></ul>
-<p>Fehlt davon etwas, ist die Abrechnung formell unwirksam. Eine Nachzahlung wird dann nicht fällig, bis eine korrekte Abrechnung vorliegt.</p>
+<p>Fehlen wesentliche Angaben, kann die Abrechnung formell unwirksam sein. Eine Nachzahlung wird für die betroffenen Posten dann erst nach einer Korrektur fällig. Gleichen Sie die Vorauszahlungen auch mit Ihren Kontoauszügen ab. Ein falsch angesetzter Betrag kann ein inhaltlicher Fehler sein, obwohl die Abrechnung formell wirksam ist.</p>
 <h2>4. Stehen Kosten drin, die nicht umgelegt werden dürfen?</h2>
 <p>Umlagefähig sind nur die Betriebskosten aus <a href="https://www.gesetze-im-internet.de/betrkv/__2.html" rel="noopener">§ 2 der Betriebskostenverordnung</a>, und auch nur, wenn der Mietvertrag ihre Umlage vorsieht. Verwaltungskosten, Reparaturen, Instandhaltung, Kontoführungsgebühren und Rücklagen gehören nie dazu. Kabel-TV-Gebühren sind seit dem 01.07.2024 ebenfalls tabu. <a href="/nicht-umlagefaehige-nebenkosten/">Komplette Liste</a></p>
 <h2>5. Passt der Verteilerschlüssel?</h2>
@@ -238,7 +238,7 @@ PAGES = [
 <p>Widersprechen Sie schriftlich, nennen Sie die beanstandeten Posten und verlangen Sie Einsicht in die Belege. Eine <a href="/nebenkostenabrechnung-widerspruch-muster/">Vorlage für den Widerspruch</a> finden Sie hier. Unser kostenloser Check erstellt den Brief automatisch passend zu Ihren Fehlern.</p>
 """,
  "faq": [("Wer darf meine Nebenkostenabrechnung prüfen?", "Sie selbst, der Mieterverein (Mitgliedschaft nötig), ein Fachanwalt für Mietrecht oder Online-Dienste. Unser Check ist ein kostenloser erster Schritt."),
-         ("Darf ich die Belege sehen?", "Ja. Nach § 259 BGB haben Sie ein Recht auf Belegeinsicht, in der Regel beim Vermieter oder der Hausverwaltung vor Ort. Sie dürfen die Belege abfotografieren.")],
+         ("Darf ich die Belege sehen?", "Ja. Nach § 556 Abs. 4 und § 259 BGB können Sie Belegeinsicht verlangen. Der Vermieter darf die Belege elektronisch bereitstellen. Vor Ort beim Vermieter oder bei der Hausverwaltung dürfen Sie die Belege in der Regel abfotografieren.")],
  "sources": SRC_LAW,
 },
 {
@@ -265,14 +265,14 @@ PAGES = [
 <p>Endete der Abrechnungszeitraum am 31. Dezember 2025 und lag der Brief erstmals am 5. Januar 2027 im Briefkasten, liegt der Zugang nach dem regulären Fristende. Heben Sie den Umschlag auf und fragen Sie nach dem Grund der Verspätung. Eine Nachforderung ist grundsätzlich ausgeschlossen, wenn der Vermieter die Verzögerung zu vertreten hat (§ 556 Abs. 3 Satz 3 BGB). Ein Guthaben bleibt Ihnen erhalten.</p>
 <p><b>Rechenbeispiel:</b> 750 € Wasser plus 50 € Verwaltung, abzüglich 700 € Vorauszahlungen, ergeben zunächst 100 € Nachforderung. Der Rechner zieht die 50 € Verwaltungskosten ab. Damit verbleiben rechnerisch 50 €. Ob der Vermieter diesen Rest wegen des späten Zugangs überhaupt verlangen darf, ist eine gesonderte Rechtsfrage. Die Frist wird deshalb als Hinweis ausgewiesen.</p>
 <h2>Ihre Einwendungsfrist als Mieter</h2>
-<p>Sie haben zwölf Monate ab Zugang der Abrechnung Zeit, Einwände zu erheben (§ 556 Abs. 3 Satz 5 BGB). Haben Sie die Verspätung nicht zu vertreten, können spätere Einwendungen zulässig sein (§ 556 Abs. 3 Satz 6 BGB). Andernfalls können Sie Fehler nach Fristablauf grundsätzlich nicht mehr geltend machen, sogar dann nicht, wenn Kosten gar nicht umlagefähig waren. Das hat der BGH ausdrücklich entschieden.</p>
-<blockquote><b>Ausnahme:</b> Ist die Abrechnung formell unwirksam, weil zum Beispiel die Gesamtkosten oder der Verteilerschlüssel fehlen, beginnt die Einwendungsfrist gar nicht erst (BGH, Urteil vom 08.12.2010, VIII ZR 27/10).</blockquote>
+<p>Sie haben zwölf Monate ab Zugang der Abrechnung Zeit, Einwände zu erheben (§ 556 Abs. 3 Satz 5 BGB). Haben Sie die Verspätung nicht zu vertreten, können spätere Einwendungen zulässig sein (§ 556 Abs. 3 Satz 6 BGB). Andernfalls können Sie Fehler nach Fristablauf grundsätzlich nicht mehr geltend machen, sogar dann nicht, wenn Kosten gar nicht umlagefähig waren. Das hat der BGH ausdrücklich entschieden (VIII ZR 209/15).</p>
+<blockquote><b>Ausnahme:</b> Ist die Abrechnung formell unwirksam, weil zum Beispiel die Gesamtkosten oder der Verteilerschlüssel fehlen, beginnt die Einwendungsfrist für die betroffenen Posten gar nicht erst (BGH, Urteil vom 08.12.2010, VIII ZR 27/10).</blockquote>
 <p>Wenn Sie Fehler finden, hilft Ihnen das <a href="/nebenkostenabrechnung-widerspruch-muster/">Muster für den Widerspruch gegen die Nebenkostenabrechnung</a>. Schicken Sie den Widerspruch nachweisbar, zum Beispiel per Einwurf-Einschreiben.</p>
 <h2>Bis wann muss ich die Nachzahlung leisten?</h2>
-<p>Eine korrekte Abrechnung wird nach einer angemessenen Prüfzeit fällig, in der Praxis meist nach rund 30 Tagen. Solange Ihnen die Belegeinsicht verweigert wird, dürfen Sie die Nachzahlung zurückhalten.</p>
+<p>Die Nachzahlung kann schon mit Zugang einer formell wirksamen Abrechnung fällig werden. Die zwölfmonatige Einwendungsfrist verlängert die Zahlungsfrist nicht. Prüfen Sie die Zahlungsbedingungen deshalb zeitnah. Verweigert der Vermieter eine berechtigte Belegeinsicht, kann ein vorübergehendes Leistungsverweigerungsrecht bestehen (BGH, VIII ZR 118/19). Lassen Sie sich vor dem Zurückhalten von Geld beraten.</p>
 """,
  "faq": [("Gilt die Frist auch, wenn die Abrechnung per E-Mail kommt?", "Das hängt vom Mietvertrag ab. Ist die Textform vereinbart oder akzeptiert, zählt der Zugang der E-Mail. Im Zweifel gilt der Tag, an dem Sie die Abrechnung tatsächlich zur Kenntnis nehmen konnten."),
-         ("Was ist, wenn der Vermieter gar nicht abrechnet?", "Dann können Sie die laufenden Vorauszahlungen zurückhalten, bis abgerechnet ist. Nach Auszug können Sie die Vorauszahlungen sogar zurückverlangen.")],
+         ("Was ist, wenn der Vermieter gar nicht abrechnet?", "Fordern Sie die Abrechnung schriftlich an. Während der Mietzeit kann ein Zurückbehaltungsrecht an laufenden Vorauszahlungen bestehen. Nach dem Auszug kommt eine Rückforderung nur unter bestimmten Voraussetzungen in Betracht, insbesondere wenn Sie vorher keine Möglichkeit zum Zurückbehalten hatten (BGH, VIII ZR 315/11). Lassen Sie sich vorher beraten.")],
  "sources": SRC_LAW,
 },
 {
@@ -427,8 +427,8 @@ PAGES = [
 <h2>Noch einfacher: Brief automatisch erstellen</h2>
 <p>Unser <a href="/#pruefen">kostenloser Nebenkosten-Check</a> markiert mögliche Fehler in Ihrer Abrechnung und setzt sie mit Beträgen und Paragrafen direkt in den Brief ein. Sie müssen nur noch Name und Adresse ergänzen.</p>
 <h2>Zahlen, zurückhalten oder unter Vorbehalt zahlen?</h2>
-<ul><li><b>Zurückhalten:</b> sinnvoll, wenn die Abrechnung formell unwirksam ist, zu spät kam oder die Belegeinsicht verweigert wird.</li>
-<li><b>Unter Vorbehalt zahlen:</b> der sichere Weg, wenn Sie unsicher sind. Zu viel Gezahltes können Sie zurückfordern.</li>
+<ul><li><b>Zurückhalten:</b> Ist die Abrechnung formell unwirksam, kam sie zu spät oder wird die Belegeinsicht verweigert, klären Sie mit dem Mieterverein, ob die Zahlung fällig ist und ob Sie den streitigen Betrag zurückhalten dürfen.</li>
+<li><b>Unter Vorbehalt zahlen:</b> Erklären Sie bei der Zahlung ausdrücklich, dass Sie sich die Rückforderung einer Überzahlung vorbehalten.</li>
 <li><b>Unbeanstandete Teile:</b> Den Teil der Nachzahlung, den Sie nicht bestreiten, sollten Sie bezahlen.</li></ul>
 """,
  "faq": [("Muss der Widerspruch per Einschreiben verschickt werden?", "Gesetzlich nicht vorgeschrieben, aber Sie müssen den Zugang im Streitfall beweisen. Ein Einwurf-Einschreiben oder die persönliche Übergabe mit Zeugen ist deshalb sinnvoll."),

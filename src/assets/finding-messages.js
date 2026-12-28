@@ -12,7 +12,7 @@ function findingMessages(english, eur, num, fmtDate){
       return {
         tag: "Check the deadline",
         t: "Check when the statement was due",
-        p: `Billing period ended: ${fmtDate(end)}. The ordinary 12-month period ends on ${fmtDate(deadline)}. Your receipt date is ${fmtDate(zug)}. Check the applicable deadline and the reason for the delay. Under § 556 Abs. 3 BGB, an additional demand may be excluded if the landlord was responsible for late delivery. No amount has been deducted for timing alone.`
+        p: `Billing period ended: ${fmtDate(end)}. The ordinary 12-month period ends on ${fmtDate(deadline)}. You received the statement on ${fmtDate(zug)}. Check the applicable deadline and the reason for the delay. Under § 556 Abs. 3 BGB, an additional demand may be excluded if the landlord was responsible for late delivery. No amount has been deducted for timing alone.`
       };
     },
     onTime(deadline) {
@@ -82,7 +82,7 @@ function findingMessages(english, eur, num, fmtDate){
       return {
         tag: "Above average",
         t: `${r.label}: ${num(ratio)} times the average`,
-        p: `Your cost is €${num(pm)}/m² per month. The national average is €${num(c.avg)}/m²${c.peak ? " (upper figure €" + num(c.peak) + ")" : ""}. A high figure is a reason to inspect the invoices. Landlords must have regard to economy (§ 556 Abs. 3 Satz 1 BGB).`
+        p: `Your cost is €${num(pm)}/m² per month. The national average is €${num(c.avg)}/m²${c.peak ? " (upper figure €" + num(c.peak) + ")" : ""}. A high figure is a reason to inspect the invoices. Landlords must keep operating costs reasonable (§ 556 Abs. 3 Satz 1 BGB).`
       };
     },
     consumption() {

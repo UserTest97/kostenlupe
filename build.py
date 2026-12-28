@@ -98,7 +98,7 @@ def footer(en):
     home = "/en/" if en else "/"
     intro = ("Free service charge check. Your entries stay in your browser." if en else
              "Kostenloser Check für Ihre Nebenkostenabrechnung. Ihre Angaben bleiben in Ihrem Browser – nichts wird hochgeladen.")
-    notice = ("General information. A local tenants’ association can advise you on a dispute." if en else
+    notice = ("This checker provides general information only. For legal advice, contact a local tenants’ association." if en else
               "Allgemeine Informationen, keine Rechtsberatung. Bei Streit hilft der örtliche Mieterverein.")
     return (f'<footer class="site-foot"><div class="wrap"><div><a class="logo" href="{home}">{LOGO}{BRAND}</a>'
             f'<p>{intro}</p><p class="note">{notice}</p></div>'
@@ -146,10 +146,12 @@ def build_guides(en, pages):
     home, hub = ("/en/", "/en/guides/") if en else ("/", "/ratgeber/")
     guides_label = "Guides" if en else "Ratgeber"
     sources_by_path = {p["path"]: p.get("sources", "") for p in PAGES}
-    cta = ('<div class="cta"><p>Check your own statement.<small>Free and private, in your browser.</small></p>'
+    cta = ('<div class="cta"><p>Check your own statement.<small>Free · About 5 minutes · No upload</small></p>'
            '<a class="btn big" href="/en/#check">Check my statement</a></div>') if en else CTA
     aside = ('<aside class="rand bon"><p class="c t">*** KOSTENLUPE ***</p><hr>'
-             '<p class="ask">Have your statement handy?</p><a class="btn" href="/en/#check">Check it now</a></aside>') if en else RAND
+             '<p class="ask">Have your statement handy?</p>'
+             '<div class="ln"><span>Time</span><b>5 min</b></div><div class="ln"><span>Price</span><b>€0.00</b></div>'
+             '<div class="ln"><span>Upload</span><b>None</b></div><a class="btn" href="/en/#check">Check it now</a></aside>') if en else RAND
     arts = [p for p in pages if p.get("article")]
     for p in pages:
         items = [("Home" if en else "Startseite", home)]
@@ -201,7 +203,7 @@ def build():
     for en in (False, True):
         home = "/en/" if en else "/"
         lang = "en" if en else "de-DE"
-        title = ("Check your German rental service charges for free" if en else
+        title = ("Check your German service charge statement for free" if en else
                  "Nebenkostenabrechnung prüfen – kostenlos & ohne Upload")
         desc = ("Check your German service charge statement for missed deadlines, landlord costs and heating deductions. Prepare a German objection letter in your browser." if en else
                 "Nebenkostenabrechnung kostenlos prüfen: Fristen, nicht umlagefähige Kosten, Heizkosten-Kürzung. Mit fertigem Widerspruchsbrief. Ihre Daten bleiben im Browser.")
