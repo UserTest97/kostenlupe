@@ -88,7 +88,7 @@ function updateSum(){ var s=rows().reduce(function(a,r){return a+r.amount;},0); 
 /* ---------- Speichern im Browser (nur lokal) ---------- */
 var STORE='kostenlupe-v1';
 function collect(){ var d={locale:locale,f:{},q:{},rows:[]};
-  $$('[data-save]').forEach(function(el){ d.f[el.id]=el.value; });
+  $$('[data-save]').forEach(function(el){ if(el.id!=='l-zahlung') d.f[el.id]=el.value; });
   $$('.q input[type=radio]:checked').forEach(function(el){ d.q[el.name]=el.value; });
   $$('tr',tbody).forEach(function(tr){ d.rows.push([$('.r-cat',tr).value,$('.r-amt',tr).value,$('.r-label',tr).value]); });
   return d; }
@@ -101,7 +101,8 @@ function restore(){ var d=null; try{ d=JSON.parse(localStorage.getItem(STORE)||'
     if (from === locale || !value) return value;
     return String(parseNum(value, from)).replace('.', ui(',', '.'));
   }
-  Object.keys(d.f||{}).forEach(function(k){ var el=document.getElementById(k); if(el) el.value=el.inputMode === 'decimal' ? restoredAmount(d.f[k]) : d.f[k]; });
+  // The payment wording belongs to the current calculation, not a stored draft.
+  Object.keys(d.f||{}).forEach(function(k){ if(k==='l-zahlung') return; var el=document.getElementById(k); if(el) el.value=el.inputMode === 'decimal' ? restoredAmount(d.f[k]) : d.f[k]; });
   Object.keys(d.q||{}).forEach(function(k){ var el=$('input[name="'+k+'"][value="'+d.q[k]+'"]'); if(el) el.checked=true; });
   tbody.innerHTML=''; d.rows.forEach(function(r){ addRow(r[0], null, r[2]); $('tr:last-child .r-amt',tbody).value=restoredAmount(r[1]); });
   return true; }
@@ -257,6 +258,26 @@ function check(){
 }
 
 var LAST=null;
+function estimatedBalance(S){
+  if(S.nach==null) return null;
+  var gp=S.nach-S.savings;
+  if(S.blocksAll && S.nach>0 && gp<0) gp=0;
+  return gp;
+}
+function paymentAllowed(S, pay){
+  if(pay==='keine') return true;
+  if(S.nach==null) return false;
+  // A positive balance on the statement is required for wording about paying
+  // or withholding a demand. A credit request needs an estimated credit.
+  if(pay==='zurueck' || pay==='vorbehalt') return S.nach>0.005;
+  if(pay==='guthaben') return estimatedBalance(S)<-0.005;
+  return false;
+}
+function syncPaymentOptions(S, resetChoice){
+  var select=$('#l-zahlung');
+  Array.prototype.forEach.call(select.options,function(o){ o.disabled=!paymentAllowed(S,o.value); });
+  if(resetChoice || !paymentAllowed(S,select.value)) select.value='keine';
+}
 function render(F, S){
   LAST={F:F,S:S};
   var order={bad:0,warn:1,info:2,ok:3};
@@ -273,7 +294,7 @@ function render(F, S){
   });
   // Summenblock wie am Ende eines Kassenbons
   if(S.nach!=null){
-    var gp=S.nach-S.savings; if(S.blocksAll && S.nach>0 && gp<0) gp=0;
+    var gp=estimatedBalance(S);
     html+='<div class="total"><div class="ln"><span>'+(S.nach>=0?ui('Nachzahlung', "Balance due"):ui('Guthaben', "Credit"))+ui(' laut Vermieter', ' on the statement')+'</span><b>'+num(Math.abs(S.nach))+'</b></div>'+
       (S.savings>0?'<div class="ln x"><span>'+ui('Zu viel berechnet', 'Estimated overcharge')+'</span><b>−'+num(S.savings)+'</b></div>':'')+
       '<div class="ln tot"><span>'+(gp<-0.005?ui('Guthaben', "Credit"):ui('Nachzahlung', "Balance due"))+ui(' geprüft', ' after checks')+'</span><b>'+num(Math.abs(gp))+'&nbsp;€</b></div>'+
@@ -294,6 +315,7 @@ function render(F, S){
   var hasLetter=F.some(function(f){return f.letter;});
   $('#letter-box').classList.toggle('hidden', false);
   $('#no-letter').classList.toggle('hidden', hasLetter);
+  syncPaymentOptions(S, true);
   buildLetter();
   $('#ergebnis').scrollIntoView({behavior:'smooth'});
 }
@@ -303,6 +325,8 @@ function buildLetter(){
   var F=LAST.F, S=LAST.S;
   var me=$('#l-name').value.trim()||'[Ihr Name]', addr=$('#l-adresse').value.trim()||'[Ihre Anschrift]';
   var ll=$('#l-vermieter').value.trim()||'[Name und Anschrift Vermieter/Hausverwaltung]';
+  // Check again when a letter is generated, including after a selection event.
+  syncPaymentOptions(S, false);
   var pay=$('#l-zahlung').value;
   var period=(S.start&&S.end)? fmtDate(S.start, 'de-DE')+' bis '+fmtDate(S.end, 'de-DE') : '[Abrechnungszeitraum]';
   var pts=F.filter(function(f){return f.letter;}).map(function(f,i){return (i+1)+'. '+f.letter;});
@@ -330,6 +354,7 @@ function printLetter(){ $('#print-letter').textContent=$('#brief').value; window
 function init(){
   if(!tbody) return;
   if(!restore()) DEFAULT_ROWS.forEach(function(id){addRow(id);});
+  $('#l-zahlung').value='keine';
   updateSum();
   $('#add-row').addEventListener('click',function(){ addRow('andere'); });
   $('#add-row-cat').addEventListener('change',function(){ if(this.value){ addRow(this.value); this.value=''; save(); } });
