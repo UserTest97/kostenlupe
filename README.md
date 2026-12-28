@@ -6,7 +6,7 @@ Statische Website (HTML/CSS/JS, kein Server, keine Datenbank). Das Pr체f-Tool l�
 ```
 SITE_URL=https://DEIN-NAME.github.io/kostenlupe python3 build.py   # oder eigene Domain
 ```
-Ergebnis liegt in `dist/`. Texte 채ndern: `pages.py`. Pr체flogik: `src/assets/app.js`.
+Ergebnis liegt in `dist/`. Deutsche Inhalte stehen in `pages.py`, die englische Startseite und die Ratgeber unter `/en/` in `pages_en.py`. Beide Sprachen verwenden `src/assets/app.js` f체r die Pr체fung und den deutschen Brief. Die Befundtexte stehen in `src/assets/finding-messages.js`.
 
 Optional: `GSC_VERIFICATION=...` (Google Search Console) und `BING_VERIFICATION=...` als Umgebungsvariablen.
 

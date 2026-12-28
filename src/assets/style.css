@@ -386,9 +386,11 @@ textarea{min-height:120px;resize:vertical}
   .sum-row td{padding-top:12px}
   #add-row-cat{max-width:none}
   .btn-row>select,.btn-row>.btn{flex:1 1 100%}
+  .site-head .wrap,.nav{flex-wrap:wrap}
+  .nav{gap:10px}
 }
 @media(max-width:400px){
-  .nav a:not(.btn){display:none}
+  .nav a:not(.btn):not(.lang-switch){display:none}
   .hint,.prose li,.prose p,.prose td,.sources li,.finding p,.qa p,.errs p{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
   .bench td:first-child{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
   .bench .bar{min-width:28px}

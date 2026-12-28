@@ -2,13 +2,15 @@
 """Baut die statische Seite nach dist/. SITE_URL anpassen, sobald die Adresse feststeht:
    SITE_URL=https://www.deine-domain.de python3 build.py"""
 import os, json, shutil, datetime, html
+import pages_en
 from pages import PAGES, HOME_BODY, HOME_FAQ
 
 SITE_URL = os.environ.get("SITE_URL", "https://kostenlupe.com").rstrip("/")
 BRAND = "Kostenlupe"
 # Pfad-Präfix, falls die Seite unter einem Unterordner liegt (z. B. name.github.io/kostenlupe)
 PREFIX = "/" + SITE_URL.split("://", 1)[1].split("/", 1)[1] if "/" in SITE_URL.split("://", 1)[1] else ""
-TODAY = datetime.date.today().isoformat()
+# Last significant change to each checker (including its shared calculation logic).
+HOME_MODIFIED = {"/": "2026-12-28", "/en/": "2026-12-28"}
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC, DIST = os.path.join(ROOT, "src"), os.path.join(ROOT, "dist")
 GSC = os.environ.get("GSC_VERIFICATION", "")  # Google-Search-Console-Token (optional)
@@ -36,16 +38,27 @@ NAV = [("/ratgeber/", "Ratgeber", ""),
        ("/nebenkostenabrechnung-widerspruch-muster/", "Musterbrief", "hide-s"),
        ("/#pruefen", "Jetzt prüfen", "btn ghost sm")]
 
+# Only actual translations are alternates. The legal notices and 404 are German-only.
+EN_ROUTES = {"/": "/en/", **{p["source"]: p["path"] for p in pages_en.PAGES}}
+DE_ROUTES = {en: de for de, en in EN_ROUTES.items()}
+
+def alternates(path):
+    de = DE_ROUTES.get(path, path)
+    if de in EN_ROUTES:
+        return (("de-DE", de), ("en", EN_ROUTES[de]), ("x-default", de))
+    return ()
+
 def head(title, desc, path, jsonld, og_type="website", noindex=False):
     url = SITE_URL + path
+    og_locale = "en_GB" if path in DE_ROUTES else "de_DE"
     meta = [
         f'<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
         f'<title>{html.escape(title)}</title>',
         f'<meta name="description" content="{html.escape(desc)}">',
         f'<link rel="canonical" href="{url}">',
         ('<meta name="robots" content="noindex,follow">' if noindex else '<meta name="robots" content="index,follow,max-image-preview:large">'),
-        f'<link rel="alternate" hreflang="de-DE" href="{url}">',
-        f'<meta property="og:type" content="{og_type}"><meta property="og:locale" content="de_DE">',
+        *(f'<link rel="alternate" hreflang="{lang}" href="{SITE_URL}{route}">' for lang, route in alternates(path)),
+        f'<meta property="og:type" content="{og_type}"><meta property="og:locale" content="{og_locale}">',
         f'<meta property="og:site_name" content="{BRAND}"><meta property="og:title" content="{html.escape(title)}">',
         f'<meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{url}">',
         f'<meta property="og:image" content="{SITE_URL}/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">',
@@ -64,27 +77,47 @@ def head(title, desc, path, jsonld, og_type="website", noindex=False):
         meta.append('<script type="application/ld+json">' + json.dumps(j, ensure_ascii=False) + '</script>')
     return "\n".join(meta)
 
-def header():
-    nav = "".join(f'<a href="{h}" class="{c}">{t}</a>' for h, t, c in NAV)
-    return (f'<a class="skip" href="#main">Zum Inhalt</a><header class="site-head"><div class="wrap">'
-            f'<a class="logo" href="/" aria-label="{BRAND} Startseite">{LOGO}{BRAND}</a><nav class="nav">{nav}</nav></div></header>')
+def header(path):
+    en = path in DE_ROUTES
+    home = "/en/" if en else "/"
+    items = [("/en/guides/", "Guides", ""), ("/en/objection-letter/", "Sample letter", "hide-s"),
+             ("/en/#check", "Check now", "btn ghost sm")] if en else NAV
+    nav = "".join(f'<a href="{h}" class="{c}">{t}</a>' for h, t, c in items)
+    other = DE_ROUTES[path] if en else EN_ROUTES.get(path, "/en/")
+    language, label = ("de", "Deutsch") if en else ("en", "English")
+    switch = f'<a class="lang-switch" lang="{language}" hreflang="{language}" href="{other}">{label}</a>'
+    skip = "Skip to content" if en else "Zum Inhalt"
+    home_label = "home" if en else "Startseite"
+    return (f'<a class="skip" href="#main">{skip}</a><header class="site-head"><div class="wrap">'
+            f'<a class="logo" href="{home}" aria-label="{BRAND} {home_label}">{LOGO}{BRAND}</a>'
+            f'<nav class="nav">{nav}{switch}</nav></div></header>')
 
-def footer():
-    links = "".join(f'<li><a href="{p["path"]}">{p["nav"]}</a></li>' for p in PAGES if p.get("nav"))
-    return (f'<footer class="site-foot"><div class="wrap"><div><a class="logo" href="/">{LOGO}{BRAND}</a>'
-            '<p>Kostenloser Check für Ihre Nebenkostenabrechnung. Ihre Angaben bleiben in Ihrem Browser – nichts wird hochgeladen.</p>'
-            '<p class="note">Allgemeine Informationen, keine Rechtsberatung. Bei Streit hilft der örtliche Mieterverein.</p></div>'
-            f'<div><h4>Ratgeber</h4><ul>{links}</ul></div>'
-            '<div><h4>Rechtliches</h4><ul><li><a href="/impressum/">Impressum</a></li><li><a href="/datenschutz/">Datenschutz</a></li></ul></div>'
+def footer(en):
+    pages = pages_en.PAGES if en else PAGES
+    links = "".join(f'<li><a href="{p["path"]}">{p["nav"]}</a></li>' for p in pages if p.get("nav"))
+    home = "/en/" if en else "/"
+    intro = ("Free service charge check. Your entries stay in your browser." if en else
+             "Kostenloser Check für Ihre Nebenkostenabrechnung. Ihre Angaben bleiben in Ihrem Browser – nichts wird hochgeladen.")
+    notice = ("General information. A local tenants’ association can advise you on a dispute." if en else
+              "Allgemeine Informationen, keine Rechtsberatung. Bei Streit hilft der örtliche Mieterverein.")
+    return (f'<footer class="site-foot"><div class="wrap"><div><a class="logo" href="{home}">{LOGO}{BRAND}</a>'
+            f'<p>{intro}</p><p class="note">{notice}</p></div>'
+            f'<div><h4>{"Guides" if en else "Ratgeber"}</h4><ul>{links}</ul></div>'
+            f'<div><h4>{"Legal information" if en else "Rechtliches"}</h4><ul>'
+            f'<li><a href="/impressum/">{"Legal notice (German)" if en else "Impressum"}</a></li>'
+            f'<li><a href="/datenschutz/">{"Privacy policy (German)" if en else "Datenschutz"}</a></li></ul></div>'
             '</div></footer>')
 
 ORG = {"@type": "Organization", "@id": SITE_URL + "/#org", "name": BRAND, "url": SITE_URL + "/",
        "logo": SITE_URL + "/assets/icon-512.png"}
 
 def page(path, title, desc, body, jsonld, og_type="website", script=False, noindex=False):
-    out = ["<!doctype html>", '<html lang="de">', "<head>", head(title, desc, path, jsonld, og_type, noindex), "</head>", "<body>",
-           header(), f'<main id="main">{body}</main>', footer()]
-    if script: out.append('<script src="/assets/app.js" defer></script>')
+    en = path in DE_ROUTES
+    lang = "en" if en else "de"
+    out = ["<!doctype html>", f'<html lang="{lang}">', "<head>", head(title, desc, path, jsonld, og_type, noindex), "</head>", "<body>",
+           header(path), f'<main id="main">{body}</main>', footer(en)]
+    if script:
+        out.extend(f'<script src="/assets/{asset}.js" defer></script>' for asset in ("finding-messages", "app"))
     out += ["</body>", "</html>"]
     dest = os.path.join(DIST, path.strip("/"), "index.html") if path != "/404.html" else os.path.join(DIST, "404.html")
     os.makedirs(os.path.dirname(dest), exist_ok=True)
@@ -109,66 +142,95 @@ def faq_html(faq):
 CTA = ('<div class="cta"><p>Prüfen Sie jetzt Ihre eigene Abrechnung.<small>Kostenlos, in 5 Minuten, ohne Upload.</small></p>'
        '<a class="btn big" href="/#pruefen">Abrechnung prüfen</a></div>')
 
-def build():
-    if os.path.exists(DIST): shutil.rmtree(DIST)
-    shutil.copytree(os.path.join(SRC, "assets"), os.path.join(DIST, "assets"))
-
-    # Startseite
-    home_ld = [
-        {"@context": "https://schema.org", "@graph": [
-            ORG,
-            {"@type": "WebSite", "@id": SITE_URL + "/#site", "url": SITE_URL + "/", "name": BRAND, "inLanguage": "de-DE", "publisher": {"@id": SITE_URL + "/#org"}},
-            {"@type": "WebApplication", "name": f"{BRAND} – Nebenkostenabrechnung prüfen", "url": SITE_URL + "/",
-             "applicationCategory": "FinanceApplication", "operatingSystem": "Alle (Browser)", "inLanguage": "de-DE",
-             "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
-             "description": "Kostenloser Online-Check für die Nebenkostenabrechnung: prüft Fristen, nicht umlagefähige Kosten, Heizkosten-Kürzungsrechte und vergleicht mit dem Betriebskostenspiegel. Erstellt einen Widerspruchsbrief."}]},
-        faq_ld([(q, a) for q, a in HOME_FAQ]),
-    ]
-    page("/", "Nebenkostenabrechnung prüfen – kostenlos & ohne Upload",
-         "Nebenkostenabrechnung kostenlos prüfen: Fristen, nicht umlagefähige Kosten, Heizkosten-Kürzung. Mit fertigem Widerspruchsbrief. Ihre Daten bleiben im Browser.",
-         HOME_BODY.replace("{{FAQ}}", faq_html(HOME_FAQ)), home_ld, script=True)
-
-    # Ratgeber-Seiten
-    arts = [p for p in PAGES if p.get("article")]
-    for p in PAGES:
-        items = [("Startseite", "/")]
-        if p.get("article"): items.append(("Ratgeber", "/ratgeber/"))
+def build_guides(en, pages):
+    home, hub = ("/en/", "/en/guides/") if en else ("/", "/ratgeber/")
+    guides_label = "Guides" if en else "Ratgeber"
+    sources_by_path = {p["path"]: p.get("sources", "") for p in PAGES}
+    cta = ('<div class="cta"><p>Check your own statement.<small>Free and private, in your browser.</small></p>'
+           '<a class="btn big" href="/en/#check">Check my statement</a></div>') if en else CTA
+    aside = ('<aside class="rand bon"><p class="c t">*** KOSTENLUPE ***</p><hr>'
+             '<p class="ask">Have your statement handy?</p><a class="btn" href="/en/#check">Check it now</a></aside>') if en else RAND
+    arts = [p for p in pages if p.get("article")]
+    for p in pages:
+        items = [("Home" if en else "Startseite", home)]
+        if p.get("article"): items.append((guides_label, hub))
         items.append((p["crumb"], p["path"]))
         ld = [{"@context": "https://schema.org", "@graph": [ORG, crumbs(items)]}]
         if p.get("article"):
-            ld[0]["@graph"].append({"@type": "Article", "headline": p["h1"], "description": p["desc"], "inLanguage": "de-DE",
-                                    "datePublished": p.get("published", TODAY), "dateModified": TODAY,
+            ld[0]["@graph"].append({"@type": "Article", "headline": p["h1"], "description": p["desc"], "inLanguage": "en" if en else "de-DE",
+                                    "datePublished": p["published"], "dateModified": p["modified"],
                                     "author": {"@id": SITE_URL + "/#org"}, "publisher": {"@id": SITE_URL + "/#org"},
                                     "mainEntityOfPage": SITE_URL + p["path"], "image": SITE_URL + "/assets/og.png"})
         if p.get("faq"): ld.append(faq_ld(p["faq"]))
         bc = " › ".join(f'<a href="{u}">{html.escape(n)}</a>' if i < len(items) - 1 else html.escape(n) for i, (n, u) in enumerate(items))
-        meta = f'<p class="meta">Aktualisiert am {datetime.date.today().strftime("%d.%m.%Y")} · Lesezeit ca.&nbsp;{p.get("read", 5)}&nbsp;Minuten</p>' if p.get("article") else ""
+        meta = ""
+        if p.get("article"):
+            modified = datetime.date.fromisoformat(p["modified"])
+            date_text = modified.isoformat() if en else modified.strftime("%d.%m.%Y")
+            label = "Updated" if en else "Aktualisiert am"
+            reading = f'{p["read"]} min read' if en else f'Lesezeit ca. {p["read"]} Minuten'
+            meta = f'<p class="meta">{label} <time datetime="{modified}">{date_text}</time> · {reading}</p>'
+        sources = sources_by_path.get(p.get("source", p["path"]), "")
+        if en and sources:
+            sources = sources.replace("<h2>Quellen</h2>", "<h2>Sources (in German)</h2>").replace('<ul class="sources">', '<ul class="sources" lang="de">')
         related = ""
         if p.get("article"):
             rel = [a for a in arts if a["path"] != p["path"]][:4]
-            related = "<h2>Weiterlesen</h2><ul>" + "".join(f'<li><a href="{a["path"]}">{html.escape(a["h1"])}</a></li>' for a in rel) + "</ul>"
-        cls = "prose hub" if p["path"] == "/ratgeber/" else ("prose art" if p.get("article") else "prose plain")
-        body = (f'<div class="wrap {cls}"><nav class="crumbs" aria-label="Brotkrumen">{bc}</nav>'
+            related = ("<h2>Related guides</h2><ul>" if en else "<h2>Weiterlesen</h2><ul>") + "".join(f'<li><a href="{a["path"]}">{html.escape(a["h1"])}</a></li>' for a in rel) + "</ul>"
+        cls = "prose hub" if p["path"] == hub else ("prose art" if p.get("article") else "prose plain")
+        breadcrumb_label = "Breadcrumb" if en else "Brotkrumen"
+        read_label = "min read" if en else "Min. Lesezeit"
+        faq_title = "Common questions" if en else "Häufige Fragen"
+        body = (f'<div class="wrap {cls}"><nav class="crumbs" aria-label="{breadcrumb_label}">{bc}</nav>'
                 f'<article><h1>{shy(html.escape(p["h1"]))}</h1>{meta}{p["body"]}'
-                + (("<h2>Häufige Fragen</h2>" + faq_html(p["faq"])) if p.get("faq") else "")
-                + (CTA if p.get("article") else "") + (p.get("sources", "")) + related + '</article>'
-                + (RAND if p.get("article") else "") + '</div>')
-        if p["path"] == "/ratgeber/":
+                + ((f"<h2>{faq_title}</h2>" + faq_html(p["faq"])) if p.get("faq") else "")
+                + (cta if p.get("article") else "") + sources + related + '</article>'
+                + (aside if p.get("article") else "") + '</div>')
+        if p["path"] == hub:
             # Übersicht als Inhaltsverzeichnis statt Karten
             body = body.replace("{{LIST}}", '<ol class="toc">' + "".join(
                 f'<li><div><h2><a href="{a["path"]}">{shy(html.escape(a["h1"]))}</a></h2><p>{html.escape(a["desc"])}</p></div>'
-                f'<span class="min">{a.get("read", 5)}&nbsp;Min. Lesezeit</span></li>' for a in arts) + '</ol>')
+                f'<span class="min">{a.get("read", 5)}&nbsp;{read_label}</span></li>' for a in arts) + '</ol>')
         page(p["path"], p["title"], p["desc"], body, ld, "article" if p.get("article") else "website", noindex=bool(p.get("noindex")))
+
+
+def build():
+    if os.path.exists(DIST): shutil.rmtree(DIST)
+    shutil.copytree(os.path.join(SRC, "assets"), os.path.join(DIST, "assets"))
+
+    for en in (False, True):
+        home = "/en/" if en else "/"
+        lang = "en" if en else "de-DE"
+        title = ("Check your German rental service charges for free" if en else
+                 "Nebenkostenabrechnung prüfen – kostenlos & ohne Upload")
+        desc = ("Check your German service charge statement for missed deadlines, landlord costs and heating deductions. Prepare a German objection letter in your browser." if en else
+                "Nebenkostenabrechnung kostenlos prüfen: Fristen, nicht umlagefähige Kosten, Heizkosten-Kürzung. Mit fertigem Widerspruchsbrief. Ihre Daten bleiben im Browser.")
+        body, faq = (pages_en.HOME_BODY, pages_en.HOME_FAQ) if en else (HOME_BODY, HOME_FAQ)
+        home_ld = [{"@context": "https://schema.org", "@graph": [
+            ORG,
+            {"@type": "WebSite", "@id": SITE_URL + "/#site", "url": SITE_URL + "/", "name": BRAND,
+             "inLanguage": ["de-DE", "en"], "publisher": {"@id": ORG["@id"]}},
+            {"@type": "WebApplication", "name": f"{BRAND} – {title}", "url": SITE_URL + home,
+             "applicationCategory": "FinanceApplication", "operatingSystem": "Web browser" if en else "Alle (Browser)",
+             "inLanguage": lang, "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+             "description": desc}]}, faq_ld(faq)]
+        page(home, title, desc, body.replace("{{FAQ}}", faq_html(faq)), home_ld, script=True)
+
+    for en, pages in ((False, PAGES), (True, pages_en.PAGES)):
+        build_guides(en, pages)
 
     page("/404.html", "Seite nicht gefunden | Kostenlupe", "Diese Seite gibt es nicht.",
          '<div class="wrap prose plain"><h1>Seite nicht gefunden</h1><p>Die Adresse existiert nicht (mehr). '
          '<a href="/">Zur Startseite und zum kostenlosen Nebenkosten-Check</a>.</p></div>', [], noindex=True)
 
     # sitemap, robots, CNAME, .nojekyll
-    urls = ["/"] + [p["path"] for p in PAGES if not p.get("noindex")]
-    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for u in urls:
-        sm.append(f"<url><loc>{SITE_URL}{u}</loc><lastmod>{TODAY}</lastmod></url>")
+    urls = {**HOME_MODIFIED, **{p["path"]: p["modified"] for p in PAGES + pages_en.PAGES if not p.get("noindex")}}
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    for u, modified in urls.items():
+        sm.append(f"<url><loc>{html.escape(SITE_URL + u)}</loc><lastmod>{modified}</lastmod>")
+        for lang, route in alternates(u):
+            sm.append(f'<xhtml:link rel="alternate" hreflang="{lang}" href="{html.escape(SITE_URL + route)}"/>')
+        sm.append("</url>")
     sm.append("</urlset>")
     open(os.path.join(DIST, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(sm))
     open(os.path.join(DIST, "robots.txt"), "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\nDisallow: /assets/concepts/\n\nSitemap: {SITE_URL}/sitemap.xml\n")
@@ -181,7 +243,7 @@ def build():
             "Prüft Abrechnungs- und Einwendungsfrist, nicht umlagefähige Kosten, Kabel-TV seit 1.7.2024, CO₂-Kostenaufteilung, Kürzungsrechte nach HeizkostenV "
             "und vergleicht mit dem Betriebskostenspiegel des Deutschen Mieterbunds. Erstellt einen Widerspruchsbrief. Alle Daten bleiben im Browser.", "",
             "## Seiten", f"- [Nebenkosten-Check]({SITE_URL}/): das Prüf-Tool"]
-    llms += [f"- [{p['h1']}]({SITE_URL}{p['path']}): {p['desc']}" for p in arts]
+    llms += [f"- [{p['h1']}]({SITE_URL}{p['path']}): {p['desc']}" for p in PAGES if p.get("article")]
     open(os.path.join(DIST, "llms.txt"), "w", encoding="utf-8").write("\n".join(llms) + "\n")
     print("Gebaut:", len(urls), "URLs für", SITE_URL)
 
