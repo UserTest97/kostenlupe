@@ -80,4 +80,28 @@ for(const lang of ['de','en']){
  pass(lang+' credit after deduction: payment selection still intentional',()=>{let m=make(lang);m.fill({paid:'700',water:'650',admin:'150'});neutral(m);assert.deepEqual(enabled(m),['keine','zurueck','vorbehalt','guthaben']);m.set('l-zahlung','guthaben');assert.match(m.result().letter,/Guthaben innerhalb von 14 Tagen/)});
  pass(lang+' year-end mixed-cost regression',()=>{for(const receipt of ['2026-12-31','2027-01-02']){let m=make(lang),out=m.fill({paid:'700',water:'750',admin:'50',receipt});const amount=lang==='en'?'50.00':'50,00',label=lang==='en'?'Balance due after checks':'Nachzahlung geprüft';assert.ok(out.findings.includes(label+'</span><b>'+amount+'&nbsp;€'));assert.ok(out.findings.includes('<b>−'+amount+'</b>'));neutral(m)}});
 }
+// Regression cases for explicit zero, unknown contract basis, and the CO2 transition.
+for(const lang of ['de','en']){
+ const balance=lang==='en'?'Balance due after checks':'Nachzahlung geprüft';
+ const num=n=>n.toLocaleString(lang==='en'?'en-GB':'de-DE',{minimumFractionDigits:2,maximumFractionDigits:2});
+ function hasBalance(m,n){assert.ok(m.result().findings.includes(balance+'</span><b>'+num(n)+'&nbsp;€'))}
+ function noBalance(m){assert.doesNotMatch(m.result().findings,/<div class="total">/)}
+ for(const paid of ['0','0,00','0.00','€ 0']){
+  pass(lang+' explicit zero '+paid,()=>{let m=make(lang);m.fill({paid});hasBalance(m,800);assert.match(m.ids['cost-diff'].textContent,/800/);neutral(m)});
+ }
+ for(const paid of ['','   ','abc','0abc','12abc','-0.01']){
+  pass(lang+' missing/invalid advance '+JSON.stringify(paid),()=>{let m=make(lang);m.fill({paid});noBalance(m);assert.equal(m.ids['cost-diff'].textContent,'');neutral(m)});
+ }
+ pass(lang+' restore zero from other locale',()=>{let m=make(lang,JSON.stringify({locale:lang==='en'?'de-DE':'en-GB',f:{vorauszahlung:lang==='en'?'0,00':'0.00'},q:{},rows:[['wasser','800','']]}));m.ids.run.click();hasBalance(m,800)});
+ pass(lang+' restore invalid advance from other locale',()=>{let m=make(lang,JSON.stringify({locale:lang==='en'?'de-DE':'en-GB',f:{vorauszahlung:'invalid'},q:{},rows:[['wasser','800','']]}));m.ids.run.click();noBalance(m);assert.equal(m.ids.vorauszahlung.value,'invalid')});
+ pass(lang+' clear advance after zero',()=>{let m=make(lang);m.fill({paid:'0'});hasBalance(m,800);m.set('vorauszahlung','');m.ids.run.click();noBalance(m);neutral(m)});
+ const makeCosts=(answer)=>make(lang,JSON.stringify({locale:lang==='en'?'en-GB':'de-DE',f:{'abr-beginn':'2025-01-01','abr-ende':'2025-12-31','zugang':'2026-12-18','vorauszahlung':'700'},q:{'q-sonstige':answer},rows:[['wasser','800',''],['sonstige','50','']]}));
+ for(const response of ['unklar','nein','ja'])pass(lang+' other costs '+response,()=>{let m=makeCosts(response);m.ids.run.click();hasBalance(m,response==='nein'?100:150);let letter=m.result().letter;if(response==='unklar'){assert.match(letter,/vertragliche Grundlage/);assert.doesNotMatch(letter,/nicht umlagefähig, da diese Kosten/)}else if(response==='nein'){assert.match(letter,/nicht umlagefähig, da diese Kosten/)}else{assert.doesNotMatch(letter,/Sonstige Betriebskosten/)}});
+ for(const [start,end,expected] of [
+  ['2022-07-01','2023-06-30',0],['2022-12-31','2023-12-30',0],['2023-01-01','2023-12-31',30],['','2023-12-31',0],['2023-02-31','2023-12-31',0],['2023-12-31','2023-01-01',0]
+ ])pass(lang+' CO2 '+start+' to '+end,()=>{let m=make(lang,JSON.stringify({locale:lang==='en'?'en-GB':'de-DE',f:{'abr-beginn':start,'abr-ende':end,'vorauszahlung':'800','heizart':'gas'},q:{'q-co2':'nein'},rows:[['heizung','1000','']]}));m.ids.run.click();hasBalance(m,200-expected);if(expected)assert.match(m.result().letter,/§ 7 Abs. 4 CO2KostAufG/);else assert.doesNotMatch(m.result().letter,/§ 7 Abs. 4 CO2KostAufG/)});
+ for(const [heat,answer,expected] of [['oel','nein',30],['gas','ja',0],['gas','unklar',0],['fern','nein',0],['wp','nein',0]])pass(lang+' CO2 applicability '+heat+' '+answer,()=>{let m=make(lang,JSON.stringify({locale:lang==='en'?'en-GB':'de-DE',f:{'abr-beginn':'2023-01-01','abr-ende':'2023-12-31','vorauszahlung':'800','heizart':heat},q:{'q-co2':answer},rows:[['heizung','1000','']]}));m.ids.run.click();hasBalance(m,200-expected);if(expected)assert.match(m.result().letter,/§ 7 Abs. 4 CO2KostAufG/);else assert.doesNotMatch(m.result().letter,/§ 7 Abs. 4 CO2KostAufG/)});
+
+}
 console.log(cases.map(c=>c.join(' | ')).join('\n'));console.log(cases.filter(c=>c[1]==='PASS').length+'/'+cases.length+' passed');if(cases.some(c=>c[1]==='FAIL'))process.exitCode=1;
+
