@@ -80,4 +80,24 @@ for(const lang of ['de','en']){
  pass(lang+' credit after deduction: payment selection still intentional',()=>{let m=make(lang);m.fill({paid:'700',water:'650',admin:'150'});neutral(m);assert.deepEqual(enabled(m),['keine','zurueck','vorbehalt','guthaben']);m.set('l-zahlung','guthaben');assert.match(m.result().letter,/Guthaben innerhalb von 14 Tagen/)});
  pass(lang+' year-end mixed-cost regression',()=>{for(const receipt of ['2026-12-31','2027-01-02']){let m=make(lang),out=m.fill({paid:'700',water:'750',admin:'50',receipt});const amount=lang==='en'?'50.00':'50,00',label=lang==='en'?'Balance due after checks':'Nachzahlung geprüft';assert.ok(out.findings.includes(label+'</span><b>'+amount+'&nbsp;€'));assert.ok(out.findings.includes('<b>−'+amount+'</b>'));neutral(m)}});
 }
+// The demo's receipt must follow the selected billing year, even in early January.
+for(const lang of ['de','en']) for(const button of ['example-hero','example']){
+ for(const [now,year,receipt] of [
+   ['2026-12-28',2025,'2026-12-07'], ['2026-12-31',2025,'2026-12-10'],
+   ['2027-01-01',2026,'2027-01-01'], ['2027-01-15',2026,'2027-01-01'],
+   ['2027-01-21',2026,'2027-01-01'], ['2027-01-22',2026,'2027-01-01'],
+   ['2027-01-23',2026,'2027-01-02']
+ ]) pass(lang+' '+button+' '+now,()=>{
+   const m=make(lang,null,now+'T12:00:00');m.ids[button].click();
+   assert.equal(m.ids['abr-beginn'].value,year+'-01-01');
+   assert.equal(m.ids['abr-ende'].value,year+'-12-31');
+   assert.equal(m.ids.zugang.value,receipt);
+   assert.ok(m.ids.zugang.value>m.ids['abr-ende'].value && m.ids.zugang.value<=now);
+   assert.equal(m.ids['cost-sum'].textContent.replace(/\s/g,''),lang==='en'?'€2,901.70':'2.901,70€');
+   m.ids.run.click();
+   const amount=lang==='en'?'631.89':'631,89';
+   assert.ok(m.result().findings.includes(amount+'&nbsp;€'));
+   neutral(m);
+ });
+}
 console.log(cases.map(c=>c.join(' | ')).join('\n'));console.log(cases.filter(c=>c[1]==='PASS').length+'/'+cases.length+' passed');if(cases.some(c=>c[1]==='FAIL'))process.exitCode=1;

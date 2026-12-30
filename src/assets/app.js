@@ -112,6 +112,8 @@ function reset(){ try{ localStorage.removeItem(STORE);}catch(e){} location.reloa
 function loadExample(){
   var y=new Date().getFullYear()-1, z=new Date(); z.setDate(z.getDate()-21);
   var iso=function(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+  // The fictitious statement cannot arrive before the billing year ends.
+  var firstReceipt = new Date(y+1,0,1); if(z<firstReceipt) z=firstReceipt;
   var dl=new Date(y+1,11,31); if(z>dl) z=dl;
   $('#abr-beginn').value=y+'-01-01'; $('#abr-ende').value=y+'-12-31'; $('#zugang').value=iso(z);
   $('#flaeche').value='68'; $('#vorauszahlung').value=num(2040); $('#heizart').value='gas';
