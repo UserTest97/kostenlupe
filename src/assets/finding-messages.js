@@ -96,7 +96,7 @@ function findingMessages(english, eur, num, fmtDate){
       return {
         tag: "3% reduction",
         t: "CO₂ cost details are missing",
-        p: `Since 2023 the heating statement must show the relevant CO₂ split and building classification. Missing information can entitle you to deduct 3% of your heating share (§ 7 Abs. 4 CO2KostAufG).${heat === "fern" ? " For district heating, check whether fossil fuels are used." : ""}`
+        p: `If the CO₂ cost-sharing law applies, the heating statement must show the tenant share, classification and calculation basis. Missing information may give you a 3% reduction (§ 7 Abs. 4 CO2KostAufG). Check the actual heating billing period and fuel invoice dates (§ 11 Abs. 2). The amount shown is an estimate based on your entries.`
       };
     },
     checkMeter() {
@@ -238,7 +238,7 @@ function findingMessages(english, eur, num, fmtDate){
       return {
         tag: 'Kürzungsrecht 3 %',
         t: 'CO₂-Kosten nicht ausgewiesen',
-        p: 'Seit 2023 muss der Vermieter die CO₂-Kosten nach dem Stufenmodell aufteilen und in der Heizkostenabrechnung ausweisen, samt Einstufung des Gebäudes. Fehlt das, dürfen Sie Ihren Heizkostenanteil um 3 % kürzen (§ 7 Abs. 4 CO2KostAufG).'+(heat==='fern'?' Bei Fernwärme gilt das, soweit sie fossil erzeugt wird – fragen Sie nach.':'')
+        p: 'Wenn das CO₂-Kostenaufteilungsgesetz gilt, muss die Heizkostenabrechnung den Mieteranteil, die Einstufung und die Berechnungsgrundlagen ausweisen. Fehlende Angaben können zu einer Kürzung um 3 % berechtigen (§ 7 Abs. 4 CO2KostAufG). Prüfen Sie den tatsächlichen Heizkosten-Abrechnungszeitraum und die Brennstoff-Rechnungsdaten (§ 11 Abs. 2). Der Betrag ist eine Schätzung nach Ihren Angaben.'
       };
     },
     checkMeter() {
@@ -285,3 +285,4 @@ function findingMessages(english, eur, num, fmtDate){
     }
   };
 }
+
