@@ -36,7 +36,7 @@ var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySele
 var eur = function(v, lang){return (Math.round(v*100)/100).toLocaleString(lang || locale,{style:'currency',currency:'EUR'});};
 var num = function(v, lang){return v.toLocaleString(lang || locale,{minimumFractionDigits:2,maximumFractionDigits:2});};
 // Accept both notations when copying a value with cents from a German bill.
-function parseNum(raw, lang){
+function parseNum(raw, lang, optionalAdvance){
   var value = String(raw == null ? '' : raw).replace(/[\s€]/g, '');
   var comma = value.lastIndexOf(','), dot = value.lastIndexOf('.');
   if (comma >= 0 && dot >= 0){
@@ -45,7 +45,10 @@ function parseNum(raw, lang){
     var grouped = (lang || locale) === 'en-GB' && /^-?\d{1,3}(,\d{3})+$/.test(value);
     value = grouped ? value.replace(/,/g, '') : value.replace(',', '.');
   }
+  // For advance payments, blank/malformed values are unknown, not zero.
+  if(optionalAdvance && !/^-?(?:\d+(?:\.\d*)?|\.\d+)$/.test(value)) return null;
   var n = parseFloat(value);
+  if(optionalAdvance && (!Number.isFinite(n) || n<0)) return null;
   return isNaN(n) ? 0 : n;
 }
 var fmtDate = function(d, lang){return d? d.toLocaleDateString(lang || locale,{day:'2-digit',month:'2-digit',year:'numeric'}):'–';};
@@ -81,8 +84,8 @@ function updateHint(tr){ var c=CAT[$('.r-cat',tr).value]; $('.hint',tr).textCont
 function rows(){ return $$('tr',tbody).map(function(tr){ var id=$('.r-cat',tr).value; var lbl=$('.r-label',tr).value.trim();
   return {cat:CAT[id], amount:parseNum($('.r-amt',tr).value), label: id==='andere' ? (lbl||ui('Sonstiger Posten', 'Other item')) : ui(CAT[id].name, CAT[id].en)}; }); }
 function updateSum(){ var s=rows().reduce(function(a,r){return a+r.amount;},0); $('#cost-sum').textContent=eur(s);
-  var vz=parseNum($('#vorauszahlung').value); var diff=s-vz; var el=$('#cost-diff');
-  if(!vz){ el.textContent=''; return; }
+  var vz=parseNum($('#vorauszahlung').value, locale, true); var diff=s-vz; var el=$('#cost-diff');
+  if(vz==null){ el.textContent=''; return; }
   el.textContent = diff>0.005 ? ui('Nachzahlung laut Ihren Zahlen: ', "Balance due from your figures: ")+eur(diff) : (diff< -0.005 ? ui('Guthaben laut Ihren Zahlen: ', "Credit from your figures: ")+eur(-diff) : ui('Ausgeglichen', "Nothing outstanding")); }
 
 /* ---------- Speichern im Browser (nur lokal) ---------- */
@@ -96,13 +99,14 @@ function save(){ try{ localStorage.setItem(STORE, JSON.stringify(collect())); }c
 function restore(){ var d=null; try{ d=JSON.parse(localStorage.getItem(STORE)||'null'); }catch(e){}
   if(!d||!d.rows) return false;
   // Older drafts used German input formatting.
-  function restoredAmount(value){
+  function restoredAmount(value, optionalAdvance){
     var from = d.locale || 'de-DE';
     if (from === locale || !value) return value;
-    return String(parseNum(value, from)).replace('.', ui(',', '.'));
+    var parsed = parseNum(value, from, optionalAdvance);
+    return parsed==null ? value : String(parsed).replace('.', ui(',', '.'));
   }
   // The payment wording belongs to the current calculation, not a stored draft.
-  Object.keys(d.f||{}).forEach(function(k){ if(k==='l-zahlung') return; var el=document.getElementById(k); if(el) el.value=el.inputMode === 'decimal' ? restoredAmount(d.f[k]) : d.f[k]; });
+  Object.keys(d.f||{}).forEach(function(k){ if(k==='l-zahlung') return; var el=document.getElementById(k); if(el) el.value=el.inputMode === 'decimal' ? restoredAmount(d.f[k],k==='vorauszahlung') : d.f[k]; });
   Object.keys(d.q||{}).forEach(function(k){ var el=$('input[name="'+k+'"][value="'+d.q[k]+'"]'); if(el) el.checked=true; });
   tbody.innerHTML=''; d.rows.forEach(function(r){ addRow(r[0], null, r[2]); $('tr:last-child .r-amt',tbody).value=restoredAmount(r[1]); });
   return true; }
@@ -133,10 +137,10 @@ function q(n){ var el=$('input[name="'+n+'"]:checked'); return el?el.value:'unkl
 function check(){
   var F=[]; // findings
   var start=parseDate($('#abr-beginn').value), end=parseDate($('#abr-ende').value), zug=parseDate($('#zugang').value);
-  var area=parseNum($('#flaeche').value), vz=parseNum($('#vorauszahlung').value), heat=$('#heizart').value;
+  var area=parseNum($('#flaeche').value), vz=parseNum($('#vorauszahlung').value, locale, true), heat=$('#heizart').value;
   var R=rows().filter(function(r){return r.amount>0;});
   var total=R.reduce(function(a,r){return a+r.amount;},0);
-  var nach = vz? total-vz : null;
+  var nach = vz==null ? null : total-vz;
   var today=new Date(); today.setHours(0,0,0,0);
   var months = (start&&end)? Math.max(1, Math.round((daysBetween(start,end)+1)/30.4375)) : 12;
   var savings=0, blocksAll=false;
@@ -205,7 +209,7 @@ function check(){
     if(c.ok==='contract' && q('q-sonstige')!=='ja'){
       var bad=q('q-sonstige')==='nein';
       F.push({lvl:bad?'bad':'warn', ...messages.other(bad, r),
-        save:bad?r.amount:0, letter:'Die Position „Sonstige Betriebskosten“ ('+eur(r.amount, 'de-DE')+') ist nicht umlagefähig, da diese Kosten im Mietvertrag nicht im Einzelnen vereinbart sind.'});
+        save:bad?r.amount:0, letter:bad ? 'Die Position „Sonstige Betriebskosten“ ('+eur(r.amount, 'de-DE')+') ist nicht umlagefähig, da diese Kosten im Mietvertrag nicht im Einzelnen vereinbart sind.' : 'Bitte erläutern Sie für die Position „Sonstige Betriebskosten“ ('+eur(r.amount, 'de-DE')+') die konkrete vertragliche Grundlage und benennen Sie die vereinbarten Kostenarten.'});
       if(bad) savings+=r.amount;
     }
     if(c.ok==='part' && q('q-hauswart')!=='ja'){
@@ -231,8 +235,24 @@ function check(){
     var pct=0;
     if(q('q-verbrauch')==='nein'){ pct+=15; F.push({lvl:'bad', ...messages.consumption(),
         save:heiz*0.15, letter:'Die Heiz- und Warmwasserkosten wurden nicht verbrauchsabhängig abgerechnet. Ich mache daher mein Kürzungsrecht nach § 12 Abs. 1 Satz 1 HeizkostenV geltend und kürze meinen Anteil um 15 % ('+eur(heiz*0.15, 'de-DE')+').'}); }
-    if((heat==='gas'||heat==='oel'||heat==='fern') && q('q-co2')==='nein'){ pct+=3; F.push({lvl:'bad', ...messages.co2(heat),
-        save:heiz*0.03, letter:'Die Heizkostenabrechnung weist weder den auf mich entfallenden Anteil an den Kohlendioxidkosten noch die Einstufung des Gebäudes aus. Ich kürze meinen Heizkostenanteil daher gemäß § 7 Abs. 4 CO2KostAufG um 3 % ('+eur(heiz*0.03, 'de-DE')+').'}); }
+    if((heat==='gas'||heat==='oel'||heat==='fern') && q('q-co2')==='nein'){
+      // § 11 Abs. 2 CO2KostAufG: the heating billing period must begin on or after 01.01.2023.
+      function exactDate(raw, d){
+        return !!d && String(d.getFullYear()).padStart(4,'0')+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')===raw;
+      }
+      var periodKnown=exactDate($('#abr-beginn').value,start)&&exactDate($('#abr-ende').value,end)&&start<=end;
+      if(!periodKnown){
+        F.push({lvl:'warn',tag:ui('Prüfen','Check'),t:ui('CO₂-Kosten: Abrechnungszeitraum prüfen','CO₂ costs: check the billing period'),p:ui('Ohne einen gültigen Heizkosten-Abrechnungszeitraum lässt sich die Anwendbarkeit des CO₂-Kostenaufteilungsgesetzes nicht beurteilen. Kein automatischer Abzug.','Without a valid heating billing period, the applicability of the CO₂ cost-sharing law cannot be assessed. No automatic reduction.')});
+      } else if(start<new Date(2023,0,1)){
+        F.push({lvl:'info',tag:ui('Hinweis','Note'),t:ui('CO₂-Kosten: früherer Abrechnungszeitraum','CO₂ costs: earlier billing period'),p:ui('Die Regeln zur CO₂-Kostenaufteilung gelten für Heizkosten-Abrechnungszeiträume ab einem Beginn am 01.01.2023 (§ 11 Abs. 2 CO2KostAufG). Für diesen früher begonnenen Zeitraum wird kein Abzug berechnet.','The CO₂ cost-sharing rules apply to heating billing periods beginning on or after 1 January 2023 (§ 11 Abs. 2 CO2KostAufG). No deduction is calculated for this earlier period.')});
+      } else if(heat==='fern'){
+        // A district heat entry alone cannot establish scope under § 2 CO2KostAufG.
+        F.push({lvl:'warn',tag:ui('Prüfen','Check'),t:ui('CO₂-Kosten bei Fernwärme prüfen','Check CO₂ costs for district heating'),p:ui('Ob das CO₂-Kostenaufteilungsgesetz für diese Wärmelieferung gilt, hängt unter anderem von der Erzeugung und gegebenenfalls dem Anschlussdatum ab (§ 2 CO2KostAufG). Bitte prüfen Sie das mit dem Vermieter. Kein automatischer Abzug.','Whether the CO₂ cost-sharing law applies to this heat supply depends, among other things, on generation and, where relevant, the connection date (§ 2 CO2KostAufG). Check with your landlord. No automatic reduction.')});
+      } else {
+        pct+=3; F.push({lvl:'bad', ...messages.co2(heat),
+          save:heiz*0.03, letter:'Nach meinen Angaben fehlen die erforderlichen Angaben zu den Kohlendioxidkosten in der Heizkostenabrechnung ganz oder teilweise. Soweit die Voraussetzungen des § 7 Abs. 4 CO2KostAufG vorliegen, mache ich eine Kürzung meines Heizkostenanteils um 3 % ('+eur(heiz*0.03, 'de-DE')+') geltend.'});
+      }
+    }
     // Monatliche Verbrauchsinfo (§ 6a HeizkostenV) ist nur bei fernablesbarer Ausstattung Pflicht
     if(q('q-info')==='nein' && q('q-fern')==='unklar'){ F.push({lvl:'warn', ...messages.checkMeter()}); }
     if(q('q-info')==='nein' && q('q-fern')==='ja'){ pct+=3; F.push({lvl:'warn', ...messages.monthly(),
@@ -374,3 +394,4 @@ function init(){
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
+
